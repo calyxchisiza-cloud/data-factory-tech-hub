@@ -1,7 +1,8 @@
 import { Link, useParams } from 'wouter';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { PageShell } from '@/components/SiteLayout';
+import { AnimatedSection, ContactLink, PageShell } from '@/components/SiteLayout';
 import { getProduct, productPath, products } from '@/data/products';
+import { Reveal, Stagger, StaggerItem, cardEnter, cardHover, cardTap, fadeUp, heroStagger, motion, scaleIn, slideInLeft } from '@/lib/motion';
 import NotFound from '@/pages/not-found';
 
 export default function ProductDetailPage() {
@@ -15,26 +16,34 @@ export default function ProductDetailPage() {
   return (
     <PageShell>
       <section className="page-hero product-detail-hero">
+        <div className="motion-orb motion-orb-a" aria-hidden="true" />
+        <div className="motion-orb motion-orb-b" aria-hidden="true" />
         <div className="page-hero-inner container">
-          <Link className="back-link" href="/products">
-            <ArrowLeft size={14} /> All products
-          </Link>
-          <span className="eyebrow">{product.tag}</span>
-          <h1 className="display">{product.title}</h1>
-          <p>{product.copy}</p>
-          <div className="page-cta-actions">
-            <Link className="btn-dark" href="/#get-started">
-              Talk about {product.title.toLowerCase()} <ArrowRight size={14} />
-            </Link>
-            <Link className="text-link" href="/products">
-              Browse products <ArrowRight size={15} />
-            </Link>
-          </div>
+          <Stagger variants={heroStagger}>
+            <StaggerItem>
+              <Link className="back-link" href="/products">
+                <ArrowLeft size={14} /> All products
+              </Link>
+            </StaggerItem>
+            <StaggerItem><span className="eyebrow">{product.tag}</span></StaggerItem>
+            <StaggerItem><h1 className="display">{product.title}</h1></StaggerItem>
+            <StaggerItem><p>{product.copy}</p></StaggerItem>
+            <StaggerItem>
+              <div className="page-cta-actions">
+                <ContactLink className="btn-dark">
+                  Talk about {product.title.toLowerCase()} <ArrowRight size={14} />
+                </ContactLink>
+                <Link className="text-link" href="/products">
+                  Browse products <ArrowRight size={15} />
+                </Link>
+              </div>
+            </StaggerItem>
+          </Stagger>
         </div>
       </section>
 
       <section className="page-section container product-detail-layout">
-        <div className="product-detail-copy">
+        <Reveal variants={slideInLeft} className="product-detail-copy">
           <span className="eyebrow">Overview</span>
           <h2 className="display">Built for how you actually work.</h2>
           <p>{product.overview}</p>
@@ -43,61 +52,74 @@ export default function ProductDetailPage() {
               <li key={outcome}>{outcome}</li>
             ))}
           </ul>
-        </div>
-        <div className="product-detail-media">
-          <img src={product.img} alt={`${product.title} — Data Factory Tech Hub`} />
-        </div>
+        </Reveal>
+        <Reveal variants={scaleIn} className="product-detail-media">
+          <motion.img
+            src={product.img}
+            alt={`${product.title} — Data Factory Tech Hub`}
+            whileHover={{ scale: 1.015 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          />
+        </Reveal>
       </section>
 
       <section className="page-section container">
-        <div className="page-section-head">
+        <Reveal className="page-section-head">
           <span className="eyebrow">What you get</span>
           <h2 className="display">Inside {product.title.toLowerCase()}.</h2>
-        </div>
-        <div className="page-grid">
+        </Reveal>
+        <Stagger className="page-grid">
           {product.highlights.map((item) => (
-            <article className="page-card" key={item.title}>
+            <motion.article
+              className="page-card"
+              key={item.title}
+              variants={cardEnter}
+              whileHover={cardHover}
+              whileTap={cardTap}
+            >
               <h3>{item.title}</h3>
               <p>{item.copy}</p>
-            </article>
+            </motion.article>
           ))}
-        </div>
-        <ul className="product-feature-strip">
+        </Stagger>
+        <Stagger className="product-feature-strip" fast>
           {product.features.map((feature) => (
-            <li key={feature}>{feature}</li>
+            <motion.span key={feature} variants={fadeUp} className="product-feature-chip">{feature}</motion.span>
           ))}
-        </ul>
+        </Stagger>
       </section>
 
       <section className="page-section container">
-        <div className="page-section-head">
+        <Reveal className="page-section-head">
           <span className="eyebrow">More products</span>
           <h2 className="display">Keep exploring.</h2>
-        </div>
-        <div className="related-products">
+        </Reveal>
+        <Stagger className="related-products">
           {related.map((item) => (
-            <Link className="related-product" href={productPath(item.slug)} key={item.slug}>
-              <img src={item.img} alt="" />
-              <span className="eyebrow">{item.tag}</span>
-              <strong>{item.title}</strong>
-              <span className="text-link">
-                Discover more <ArrowRight size={14} />
-              </span>
-            </Link>
+            <motion.div key={item.slug} variants={cardEnter} whileHover={cardHover}>
+              <Link className="related-product" href={productPath(item.slug)}>
+                <motion.img src={item.img} alt="" whileHover={{ scale: 1.02 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} />
+                <span className="eyebrow">{item.tag}</span>
+                <strong>{item.title}</strong>
+                <span className="text-link">
+                  Discover more <ArrowRight size={14} />
+                </span>
+              </Link>
+            </motion.div>
           ))}
-        </div>
+        </Stagger>
       </section>
 
-      <section className="page-cta container">
+      <AnimatedSection className="page-cta container">
         <div>
           <span className="eyebrow">Next step</span>
           <h2 className="display">Ready to put {product.title.toLowerCase()} to work?</h2>
           <p>Tell us how your team operates — we will map rollout, integrations and support.</p>
         </div>
-        <Link className="btn-dark" href="/#get-started">
+        <ContactLink className="btn-dark">
           Get started <ArrowRight size={14} />
-        </Link>
-      </section>
+        </ContactLink>
+      </AnimatedSection>
     </PageShell>
   );
 }

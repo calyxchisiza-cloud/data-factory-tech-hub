@@ -2,7 +2,8 @@ import { Link } from 'wouter';
 import {
   ArrowRight, Code2, Globe2, LockKeyhole, Network, ShieldCheck, Wallet,
 } from 'lucide-react';
-import { PageHero, PageShell } from '@/components/SiteLayout';
+import { AnimatedSection, ContactLink, PageHero, PageShell } from '@/components/SiteLayout';
+import { Stagger, cardEnter, cardHover, cardTap, motion } from '@/lib/motion';
 
 const services = [
   {
@@ -56,15 +57,27 @@ export default function ServicesPage() {
         eyebrow="Services"
         title={<>Technology that<br />keeps you moving.</>}
         lead="Software, systems, security and infrastructure — one partner for the work that powers your business."
-        cta={{ href: '/#get-started', label: 'Talk to us' }}
+        cta={{ href: '/contact', label: 'Talk to us' }}
       />
 
       <section className="page-section container">
-        <div className="page-grid">
+        <Stagger className="page-grid" amount={0.12}>
           {services.map((service) => (
-            <article className="page-card" key={service.title}>
+            <motion.article
+              className="page-card"
+              key={service.title}
+              variants={cardEnter}
+              whileHover={cardHover}
+              whileTap={cardTap}
+            >
               <div className="page-card-top">
-                <span className="page-card-icon">{service.icon}</span>
+                <motion.span
+                  className="page-card-icon"
+                  whileHover={{ rotate: -4, scale: 1.04 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {service.icon}
+                </motion.span>
                 <small>{service.tag}</small>
               </div>
               <h2>{service.title}</h2>
@@ -74,21 +87,21 @@ export default function ServicesPage() {
                   <li key={point}>{point}</li>
                 ))}
               </ul>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </Stagger>
       </section>
 
-      <section className="page-cta container">
+      <AnimatedSection className="page-cta container">
         <div>
           <span className="eyebrow">Ready when you are</span>
           <h2 className="display">Tell us what you need built.</h2>
           <p>Share the problem. We will map the system, the timeline and the team.</p>
         </div>
-        <Link className="btn-dark" href="/#get-started">
+        <ContactLink className="btn-dark">
           Start a project <ArrowRight size={14} />
-        </Link>
-      </section>
+        </ContactLink>
+      </AnimatedSection>
     </PageShell>
   );
 }

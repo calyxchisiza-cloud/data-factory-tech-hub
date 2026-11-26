@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
 import { ArrowRight, Globe2, HeartHandshake, Sparkles, Users } from 'lucide-react';
-import { PageHero, PageShell } from '@/components/SiteLayout';
+import { AnimatedSection, ContactLink, PageHero, PageShell } from '@/components/SiteLayout';
+import { Reveal, Stagger, cardEnter, cardHover, cardTap, fadeUp, motion, scaleIn, slideInLeft } from '@/lib/motion';
 
 const pillars = [
   {
@@ -39,11 +40,11 @@ export default function AboutPage() {
         eyebrow="About"
         title={<>A technology hub<br />for African business.</>}
         lead="Data Factory Tech Hub builds software, systems, security and sound — one partner for wherever your business goes."
-        cta={{ href: '/#get-started', label: 'Work with us' }}
+        cta={{ href: '/contact', label: 'Work with us' }}
       />
 
       <section className="page-section container about-intro">
-        <div className="about-intro-copy">
+        <Reveal variants={slideInLeft} className="about-intro-copy">
           <span className="eyebrow">Our story</span>
           <h2 className="display">Software is only<br />the start.</h2>
           <p>
@@ -54,59 +55,81 @@ export default function AboutPage() {
             Today we ship products, run operations platforms and protect the data behind clinics, campuses, merchants and artists —
             with a team that stays accountable long after the demo.
           </p>
-        </div>
-        <div className="about-intro-media">
-          <img src="/dfth-tech-team.jpg" alt="Data Factory Tech Hub team at work" />
-        </div>
+        </Reveal>
+        <Reveal variants={scaleIn} className="about-intro-media">
+          <motion.img
+            src="/dfth-tech-team.jpg"
+            alt="Data Factory Tech Hub team at work"
+            whileHover={{ scale: 1.015 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          />
+        </Reveal>
       </section>
 
       <section className="page-section container">
-        <div className="page-section-head">
+        <Reveal className="page-section-head">
           <span className="eyebrow">What we stand for</span>
           <h2 className="display">How we show up.</h2>
-        </div>
-        <div className="page-grid about-pillars">
+        </Reveal>
+        <Stagger className="page-grid about-pillars">
           {pillars.map((pillar) => (
-            <article className="page-card" key={pillar.title}>
-              <span className="page-card-icon">{pillar.icon}</span>
+            <motion.article
+              className="page-card"
+              key={pillar.title}
+              variants={cardEnter}
+              whileHover={cardHover}
+              whileTap={cardTap}
+            >
+              <motion.span
+                className="page-card-icon"
+                whileHover={{ rotate: -4, scale: 1.04 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {pillar.icon}
+              </motion.span>
               <h3>{pillar.title}</h3>
               <p>{pillar.copy}</p>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </Stagger>
       </section>
 
       <section className="page-section container">
-        <div className="page-section-head">
+        <Reveal className="page-section-head">
           <span className="eyebrow">How we work</span>
           <h2 className="display">Listen. Build. Launch. Run.</h2>
-        </div>
-        <div className="about-timeline">
+        </Reveal>
+        <Stagger className="about-timeline">
           {timeline.map((step) => (
-            <article key={step.year}>
+            <motion.article
+              key={step.year}
+              variants={fadeUp}
+              whileHover={{ x: 2 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
               <small>{step.year}</small>
               <h3>{step.title}</h3>
               <p>{step.copy}</p>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </Stagger>
       </section>
 
-      <section className="page-cta container">
+      <AnimatedSection className="page-cta container">
         <div>
           <span className="eyebrow">Next chapter</span>
           <h2 className="display">Build with Data Factory.</h2>
           <p>Whether you need a product, a platform or a partner — we are ready when you are.</p>
         </div>
         <div className="page-cta-actions">
-          <Link className="btn-dark" href="/#get-started">
+          <ContactLink className="btn-dark">
             Talk to us <ArrowRight size={14} />
-          </Link>
+          </ContactLink>
           <Link className="text-link" href="/services">
             Browse services <ArrowRight size={15} />
           </Link>
         </div>
-      </section>
+      </AnimatedSection>
     </PageShell>
   );
 }

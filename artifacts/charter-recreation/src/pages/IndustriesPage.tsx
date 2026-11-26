@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
 import { ArrowRight } from 'lucide-react';
-import { PageHero, PageShell } from '@/components/SiteLayout';
+import { AnimatedSection, ContactLink, PageHero, PageShell } from '@/components/SiteLayout';
+import { Stagger, cardEnter, cardHover, cardTap, motion } from '@/lib/motion';
 
 const industries = [
   {
@@ -66,22 +67,30 @@ export default function IndustriesPage() {
         eyebrow="Industries"
         title={<>Built for every<br />industry we serve.</>}
         lead="African businesses move differently. Our systems are shaped around healthcare, education, commerce, music and security."
-        cta={{ href: '/#get-started', label: 'Discuss your industry' }}
+        cta={{ href: '/contact', label: 'Discuss your industry' }}
       />
 
       <section className="page-section container">
-        <div className="industry-grid">
+        <Stagger className="industry-grid" amount={0.12}>
           {industries.map((item, index) => (
-            <article className="industry-card" key={item.name}>
-              <div
+            <motion.article
+              className="industry-card"
+              key={item.name}
+              variants={cardEnter}
+              whileHover={cardHover}
+              whileTap={cardTap}
+            >
+              <motion.div
                 className="industry-card-media"
                 style={{
                   backgroundImage: `linear-gradient(180deg, transparent 28%, rgba(11,15,17,.72)), url(${item.img})`,
                 }}
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               >
                 <span className="scenario-index">0{index + 1}</span>
                 <small>{item.category}</small>
-              </div>
+              </motion.div>
               <div className="industry-card-body">
                 <h2>{item.name}</h2>
                 <strong>{item.stat}</strong>
@@ -90,21 +99,21 @@ export default function IndustriesPage() {
                   {item.productLabel} <ArrowRight size={15} />
                 </Link>
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </Stagger>
       </section>
 
-      <section className="page-cta container">
+      <AnimatedSection className="page-cta container">
         <div>
           <span className="eyebrow">Your sector</span>
           <h2 className="display">Do not see your industry?</h2>
           <p>If you run complex operations in Africa, we can still shape the right system with you.</p>
         </div>
-        <Link className="btn-dark" href="/#get-started">
+        <ContactLink className="btn-dark">
           Tell us your context <ArrowRight size={14} />
-        </Link>
-      </section>
+        </ContactLink>
+      </AnimatedSection>
     </PageShell>
   );
 }

@@ -1,8 +1,9 @@
 import { type ReactNode } from 'react';
 import { Link } from 'wouter';
 import { ArrowRight, BarChart3, CreditCard, GraduationCap, HeartPulse, Music, ShieldCheck } from 'lucide-react';
-import { PageHero, PageShell } from '@/components/SiteLayout';
+import { AnimatedSection, ContactLink, PageHero, PageShell } from '@/components/SiteLayout';
 import { products, productPath } from '@/data/products';
+import { Reveal, motion, scaleIn, slideInLeft, slideInRight } from '@/lib/motion';
 
 const icons: Record<string, ReactNode> = {
   'music-distribution': <Music size={22} />,
@@ -20,16 +21,22 @@ export default function ProductsPage() {
         eyebrow="Products"
         title={<>Products that<br />ship and scale.</>}
         lead="From music distribution to clinic systems — finished products and platforms ready for real operations."
-        cta={{ href: '/#get-started', label: 'See a demo' }}
+        cta={{ href: '/contact', label: 'See a demo' }}
       />
 
       <section className="page-section container">
         <div className="product-list">
           {products.map((item, index) => (
             <article className={`product-row${index % 2 ? ' is-reverse' : ''}`} key={item.slug} id={item.slug}>
-              <div className="product-copy">
+              <Reveal variants={index % 2 ? slideInRight : slideInLeft} className="product-copy">
                 <span className="eyebrow">{item.tag}</span>
-                <div className="page-card-icon">{icons[item.slug]}</div>
+                <motion.div
+                  className="page-card-icon"
+                  whileHover={{ rotate: -4, scale: 1.04 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {icons[item.slug]}
+                </motion.div>
                 <h2 className="display">
                   <Link href={productPath(item.slug)}>{item.title}</Link>
                 </h2>
@@ -42,25 +49,32 @@ export default function ProductsPage() {
                 <Link className="btn-dark product-open-link" href={productPath(item.slug)}>
                   Open {item.title.toLowerCase()} <ArrowRight size={14} />
                 </Link>
-              </div>
-              <Link className="product-media" href={productPath(item.slug)}>
-                <img src={item.img} alt={`${item.title} — Data Factory Tech Hub`} />
-              </Link>
+              </Reveal>
+              <Reveal variants={scaleIn}>
+                <Link className="product-media" href={productPath(item.slug)}>
+                  <motion.img
+                    src={item.img}
+                    alt={`${item.title} — Data Factory Tech Hub`}
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                </Link>
+              </Reveal>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="page-cta container">
+      <AnimatedSection className="page-cta container">
         <div>
           <span className="eyebrow">Built to run</span>
           <h2 className="display">Pick a product. Make it yours.</h2>
           <p>We configure, launch and support every product around your team and your market.</p>
         </div>
-        <Link className="btn-dark" href="/#get-started">
+        <ContactLink className="btn-dark">
           Talk to product <ArrowRight size={14} />
-        </Link>
-      </section>
+        </ContactLink>
+      </AnimatedSection>
     </PageShell>
   );
 }
