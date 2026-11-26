@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Charter"
+description = "A responsive, high-fidelity recreation of Charter’s premium money-movement website, with the full editorial landing page, wallet visuals, and mobile layouts."
+version = "1.0.0"
+id = "artifacts/charter-recreation"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18393
+
+[services.development]
+run = "pnpm --filter @workspace/charter-recreation run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/charter-recreation", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/charter-recreation/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18393"
+BASE_PATH = "/"
