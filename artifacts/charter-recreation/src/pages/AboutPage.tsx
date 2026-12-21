@@ -1,6 +1,7 @@
 import { Link } from 'wouter';
 import { ArrowRight, Globe2, HeartHandshake, Sparkles, Users } from 'lucide-react';
 import { AnimatedSection, ContactLink, PageHero, PageShell } from '@/components/SiteLayout';
+import { TeamSection } from '@/components/TeamSection';
 import { Reveal, Stagger, cardEnter, cardHover, cardTap, fadeUp, motion, scaleIn, slideInLeft } from '@/lib/motion';
 
 const pillars = [
@@ -65,6 +66,8 @@ export default function AboutPage() {
           />
         </Reveal>
       </section>
+
+      <TeamSection compact />
 
       <section className="page-section container">
         <Reveal className="page-section-head">

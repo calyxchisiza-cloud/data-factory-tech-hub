@@ -41,11 +41,14 @@ export function ScrollToTop() {
 
     const hash = window.location.hash;
     if (hash) {
-      scrollToHashWhenReady(hash);
-      return;
+      // Wait for the exiting route to unmount so hash targets are unique.
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      const timer = window.setTimeout(() => scrollToHashWhenReady(hash), 420);
+      return () => window.clearTimeout(timer);
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    return undefined;
   }, [location]);
 
   useEffect(() => {

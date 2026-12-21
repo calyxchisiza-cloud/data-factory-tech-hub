@@ -7,6 +7,7 @@ import {
   Sparkles, UserRound, Users, Wallet,
 } from 'lucide-react';
 import { BrandLogo, SiteHeader, TalkToUs } from '@/components/SiteLayout';
+import { TeamSection } from '@/components/TeamSection';
 import {
   AliveTilt, CountUp, PageTransition, ProgressFill, Reveal, SoftFloat, Stagger,
   StaggerItem, cardEnter, cardHover, cardTap, easeOut, fadeUp, heroStagger,
@@ -506,7 +507,7 @@ function Footer() {
   const columns = [
     { title: 'Services', links: [['Software development', '/services'], ['Business systems', '/services'], ['Cybersecurity', '/services'], ['Networking & IT', '/services']] },
     { title: 'Products', links: [['Music distribution', '/products/music-distribution'], ['Payment integration', '/products/payment-integration'], ['Clinic systems', '/products/clinic-systems'], ['School systems', '/products/school-systems']] },
-    { title: 'Company', links: [['Our story', '/about'], ['Industries', '/industries'], ['Careers', '/about'], ['Contact', '/contact']] },
+    { title: 'Company', links: [['Our story', '/about'], ['Team', '/about#team'], ['Industries', '/industries'], ['Careers', '/about'], ['Contact', '/contact']] },
     { title: 'Developers', links: [['APIs', '/developers'], ['Tools & SDKs', '/developers'], ['Webhooks', '/developers'], ['Docs', '/developers']] },
   ] as const;
   return (
@@ -555,6 +556,7 @@ export default function DataFactoryPage() {
         <Distribution />
         <IndustryGallery />
         <ServiceStories />
+        <TeamSection />
         <DarkShowcase />
         <Footer />
       </main>

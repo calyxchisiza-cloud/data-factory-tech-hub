@@ -253,6 +253,13 @@ export function SiteHeader() {
               About
             </Link>
             <Link
+              href="/about#team"
+              className="nav-link"
+              onClick={closeAll}
+            >
+              Team
+            </Link>
+            <Link
               href="/contact"
               className={`nav-link${location === '/contact' ? ' is-active' : ''}`}
               onClick={closeAll}
@@ -371,6 +378,7 @@ export function SiteHeader() {
               );
             })}
             <Link href="/about" className="mobile-nav-simple" onClick={closeAll}>About</Link>
+            <Link href="/about#team" className="mobile-nav-simple" onClick={closeAll}>Team</Link>
             <Link href="/contact" className="mobile-nav-simple" onClick={closeAll}>Contact</Link>
             <ContactLink className="btn-dark mobile-nav-cta" onNavigate={closeAll}>
               Talk to us <ArrowRight size={14} />
@@ -473,6 +481,7 @@ export function SiteFooter({ showContact = true }: { showContact?: boolean }) {
       title: 'Company',
       links: [
         ['Our story', '/about'],
+        ['Team', '/about#team'],
         ['Industries', '/industries'],
         ['Careers', '/about'],
         ['Contact', '/contact'],
