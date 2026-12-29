@@ -9,7 +9,8 @@ export type Project = {
   copy: string;
   features: string[];
   img: string;
-  url: string;
+  /** Leave out while the project is not online: the pages then show no Open button. */
+  url?: string;
   overview: string;
   highlights: { title: string; copy: string }[];
 };
@@ -30,6 +31,22 @@ export const projects: Project[] = [
       { title: 'Works offline', copy: 'Sales are kept on the phone when the internet is off, then sent when it returns.' },
       { title: 'Made for the counter', copy: 'Find or scan a product, take the payment and give a receipt.' },
       { title: 'The owner stays in control', copy: 'Owner, manager and cashier each see only what their work needs.' },
+    ],
+  },
+  {
+    slug: 'formtally',
+    name: 'Formtally',
+    tag: 'SCHOOLS',
+    status: 'Preview',
+    copy: 'Keeps a private secondary school’s fees, registers, marks and report cards in one place.',
+    features: ['Fees, receipts and balances', 'Daily registers on a phone', 'Marks that become report cards'],
+    img: '/projects/formtally.webp',
+    overview:
+      'Formtally brings the bursar’s book, the class register and the mark sheets together, so nobody copies from one to another. It is a preview today, shown with a sample school. Permanent records and staff accounts come next.',
+    highlights: [
+      { title: 'Report cards from the marks', copy: 'Teachers type each mark once. Totals, grades and positions are worked out for the whole class.' },
+      { title: 'Everyone sees their part', copy: 'Teachers do not see fees, and the bursar does not see marks.' },
+      { title: 'Clear fee balances', copy: 'Each payment gets a receipt, and the family’s balance changes straight away.' },
     ],
   },
   {

@@ -35,9 +35,11 @@ export default function ProjectDetailPage() {
             <StaggerItem><p>{project.copy}</p></StaggerItem>
             <StaggerItem>
               <div className="page-cta-actions">
-                <a className="btn-dark" href={project.url} target="_blank" rel="noreferrer noopener">
-                  Open {project.name} <ArrowUpRight size={14} />
-                </a>
+                {project.url && (
+                  <a className="btn-dark" href={project.url} target="_blank" rel="noreferrer noopener">
+                    Open {project.name} <ArrowUpRight size={14} />
+                  </a>
+                )}
                 <ContactLink className="text-link">
                   Ask about it <ArrowRight size={15} />
                 </ContactLink>

@@ -10,7 +10,7 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="Projects"
         title={<>Projects we<br />have built.</>}
-        lead="Systems made by Data Factory Tech Hub for shops, learners and artists. Open one and try it. More are on the way."
+        lead="Systems made by Data Factory Tech Hub for shops, schools, learners and artists. Try the ones that are online. More are on the way."
         cta={{ href: '/contact', label: 'Start a project' }}
       />
 
@@ -33,9 +33,11 @@ export default function ProjectsPage() {
                   ))}
                 </ul>
                 <div className="page-cta-actions">
-                  <a className="btn-dark product-open-link" href={item.url} target="_blank" rel="noreferrer noopener">
-                    Open {item.name} <ArrowUpRight size={14} />
-                  </a>
+                  {item.url && (
+                    <a className="btn-dark product-open-link" href={item.url} target="_blank" rel="noreferrer noopener">
+                      Open {item.name} <ArrowUpRight size={14} />
+                    </a>
+                  )}
                   <Link className="text-link project-more" href={projectPath(item.slug)}>
                     Read more <ArrowRight size={14} />
                   </Link>

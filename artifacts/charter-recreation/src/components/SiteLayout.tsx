@@ -94,7 +94,7 @@ const serviceNavItems: NavLinkItem[] = [
   { title: 'Managed operations', desc: 'Run, monitor and improve after launch.', href: '/services', icon: LockKeyhole },
 ];
 
-const projectIcons: Record<string, LucideIcon> = { shopfactorium: Store, 'find-mabuku': BookOpen, sauti: Music };
+const projectIcons: Record<string, LucideIcon> = { shopfactorium: Store, formtally: GraduationCap, 'find-mabuku': BookOpen, sauti: Music };
 const projectNavItems: NavLinkItem[] = projects.map((project) => ({
   title: project.name,
   desc: project.copy,
