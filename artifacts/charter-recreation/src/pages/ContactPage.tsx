@@ -30,11 +30,17 @@ const channels = [
 
 type Draft = { name: string; subject: string; message: string };
 
+const EMAIL = 'calyxchisiza@gmail.com';
+
+/** Works for people with no email app: Gmail in the browser, already filled in. */
+const gmail = (draft: Draft) => `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(write(draft))}`;
+
 const write = ({ name, subject, message }: Draft) => `Hello Data Factory Tech Hub, my name is ${name}.\n\nAbout: ${subject}\n\n${message}`;
 
 export default function ContactPage() {
   const about = new URLSearchParams(useSearch()).get('about') ?? '';
-  const [opened, setOpened] = useState<'WhatsApp' | 'your email app' | null>(null);
+  const [opened, setOpened] = useState<{ by: 'whatsapp' | 'email'; draft: Draft } | null>(null);
+  const [copied, setCopied] = useState(false);
 
   /** There is no form server: the message opens, already written, in the visitor's own WhatsApp or email. */
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -44,11 +50,12 @@ export default function ContactPage() {
     const draft: Draft = { name: field('name'), subject: field('subject'), message: field('message') };
     const byEmail = ((event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value === 'email';
     if (byEmail) {
-      window.location.href = `mailto:calyxchisiza@gmail.com?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(write(draft))}`;
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(write(draft))}`;
     } else {
       window.open(`https://wa.me/265991688602?text=${encodeURIComponent(write(draft))}`, '_blank', 'noopener');
     }
-    setOpened(byEmail ? 'your email app' : 'WhatsApp');
+    setCopied(false);
+    setOpened({ by: byEmail ? 'email' : 'whatsapp', draft });
   };
 
   return (
@@ -117,9 +124,24 @@ export default function ContactPage() {
               <button className="btn-plain" type="submit" value="email">
                 Send by email <Mail size={14} />
               </button>
-              <p className="contact-form-status" role="status">
-                {opened ? `Your message is ready in ${opened}. Press send there to finish. If nothing opened, use the contact details on this page.` : ''}
-              </p>
+              <div className="contact-form-status" role="status">
+                {opened && (
+                  <>
+                    <p>Your message is not sent yet. Press send in {opened.by === 'email' ? 'your email app' : 'WhatsApp'} to finish.</p>
+                    <p className="contact-fallback">
+                      Nothing opened?
+                      {opened.by === 'email' && <a href={gmail(opened.draft)} target="_blank" rel="noreferrer noopener">Open Gmail</a>}
+                      <button
+                        type="button"
+                        onClick={() => navigator.clipboard.writeText(write(opened.draft)).then(() => setCopied(true), () => setCopied(false))}
+                      >
+                        {copied ? 'Copied' : 'Copy the message'}
+                      </button>
+                      <span>and send it to {opened.by === 'email' ? EMAIL : '0991 688 602'}</span>
+                    </p>
+                  </>
+                )}
+              </div>
             </div>
           </form>
         </Reveal>

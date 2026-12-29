@@ -40,12 +40,12 @@ const roles = [
   {
     icon: ShieldCheck,
     title: 'Security',
-    copy: 'Encryption, access control and monitoring come standard, from the first line of code.',
+    copy: 'Separate access for each person, and backups, are planned from the first line of code.',
   },
   {
     icon: Headphones,
     title: 'Support',
-    copy: 'A real team stays on call after delivery, so the system keeps earning its place.',
+    copy: 'You can reach the people who built your system after it is delivered.',
   },
 ] as const;
 

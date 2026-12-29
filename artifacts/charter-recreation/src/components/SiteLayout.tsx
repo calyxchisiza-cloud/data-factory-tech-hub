@@ -90,7 +90,7 @@ const serviceNavItems: NavLinkItem[] = [
   { title: 'Quick jobs', desc: 'Websites, WhatsApp, networks and staff training.', href: '/quick-jobs', icon: Globe2 },
   { title: 'Software development', desc: 'Web, mobile and internal tools, end to end.', href: '/services', icon: Code2 },
   { title: 'Business systems', desc: 'Health, education and retail operations.', href: '/services', icon: Wallet },
-  { title: 'Cybersecurity', desc: 'Encryption, access control and monitoring.', href: '/services', icon: ShieldCheck },
+  { title: 'Cybersecurity', desc: 'Access control, backups and safer accounts.', href: '/services', icon: ShieldCheck },
   { title: 'Networking & IT', desc: 'Reliable infrastructure and ongoing support.', href: '/services', icon: Network },
   { title: 'Payment integration', desc: 'PayChangu, cards and bank transfers.', href: '/services/payment-integration', icon: CreditCard },
   { title: 'Managed operations', desc: 'Run, monitor and improve after launch.', href: '/services', icon: LockKeyhole },
@@ -108,25 +108,15 @@ const industryNavItems: NavLinkItem[] = [
   { title: 'Healthcare', desc: 'Clinics and hospitals — records in one system.', href: '/services/clinic-systems', icon: HeartPulse },
   { title: 'Education', desc: 'Fees, results and campus portals.', href: '/services/school-systems', icon: GraduationCap },
   { title: 'Payments & retail', desc: 'PayChangu and till systems, built in.', href: '/services/payment-integration', icon: CreditCard },
-  { title: 'Music & media', desc: 'Distribution to every major store.', href: '/services/music-distribution', icon: Music },
+  { title: 'Music & media', desc: 'Songs, credits and artwork, ready for release.', href: '/services/music-distribution', icon: Music },
   { title: 'Security-first orgs', desc: 'Protection locked down by design.', href: '/services/security-suite', icon: ShieldCheck },
   { title: 'Growing businesses', desc: 'One view of finance, people and delivery.', href: '/services/operations-hub', icon: BarChart3 },
-];
-
-const developerNavItems: NavLinkItem[] = [
-  { title: 'APIs', desc: 'Versioned endpoints for payments, systems and media.', href: '/developers', icon: Braces },
-  { title: 'Developer tools', desc: 'Consoles, keys and helpers for faster integration.', href: '/developers', icon: Terminal },
-  { title: 'SDKs & libraries', desc: 'Client libraries for JS, Python and mobile.', href: '/developers', icon: Boxes },
-  { title: 'Webhooks', desc: 'Signed events pushed into your stack in real time.', href: '/developers', icon: Webhook },
-  { title: 'Sandbox & testing', desc: 'Test keys and sample payloads before go-live.', href: '/developers', icon: KeyRound },
-  { title: 'Docs & guides', desc: 'OpenAPI reference, quickstarts and recipes.', href: '/developers', icon: BookOpen },
 ];
 
 const navMenus: NavMenu[] = [
   { id: 'services', label: 'Services', href: '/services', items: serviceNavItems },
   { id: 'projects', label: 'Projects', href: '/projects', items: projectNavItems },
   { id: 'industries', label: 'Industries', href: '/industries', items: industryNavItems },
-  { id: 'developers', label: 'Developers', href: '/developers', items: developerNavItems },
 ];
 
 export function BrandLogo({ className = '' }: { className?: string }) {
@@ -466,7 +456,6 @@ export function SiteFooter({ showContact = true }: { showContact?: boolean }) {
     {
       title: 'Services',
       links: [
-        ['Quick jobs', '/quick-jobs'],
         ['Software development', '/services'],
         ['Business systems', '/services'],
         ['Cybersecurity', '/services'],
@@ -488,12 +477,12 @@ export function SiteFooter({ showContact = true }: { showContact?: boolean }) {
       ],
     },
     {
-      title: 'Developers',
+      title: 'Quick jobs',
       links: [
-        ['APIs', '/developers'],
-        ['Tools & SDKs', '/developers'],
-        ['Webhooks', '/developers'],
-        ['Docs', '/developers'],
+        ['Websites', '/quick-jobs'],
+        ['WhatsApp', '/quick-jobs'],
+        ['Networks and WiFi', '/quick-jobs'],
+        ['Staff training', '/quick-jobs'],
       ],
     },
   ] as const;

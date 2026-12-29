@@ -31,7 +31,7 @@ const timeline = [
   { year: '01', title: 'Listen', copy: 'We learn how your teams work before we touch a wireframe.' },
   { year: '02', title: 'Build', copy: 'Ship working software in clear phases — visible progress, no black boxes.' },
   { year: '03', title: 'Launch', copy: 'Train your people, wire payments and go live with support in the room.' },
-  { year: '04', title: 'Run', copy: 'Monitor, harden and improve so the system keeps earning its place.' },
+  { year: '04', title: 'Run', copy: 'Support, fix and improve so the system keeps earning its place.' },
 ];
 
 export default function AboutPage() {
@@ -53,8 +53,8 @@ export default function AboutPage() {
             Data Factory Tech Hub exists to be the one place African businesses can trust for the technology that keeps them moving.
           </p>
           <p>
-            Today we ship products, run operations platforms and protect the data behind clinics, campuses, merchants and artists —
-            with a team that stays accountable long after the demo.
+            Today we are building systems for shops, schools, clinics and artists. Each one is on our Projects page,
+            so you can open it and try it before you talk to us.
           </p>
         </Reveal>
         <Reveal variants={scaleIn} className="about-intro-media">

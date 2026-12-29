@@ -52,9 +52,9 @@ export default function DevelopersPage() {
     <PageShell>
       <PageHero
         eyebrow="Developers"
-        title={<>Build on Data Factory.<br />Ship faster.</>}
-        lead="APIs, tools, SDKs and docs for teams who want to plug into our systems — payments, platforms and operations included."
-        cta={{ href: '/contact', label: 'Request API access' }}
+        title={<>Tools for developers.<br />Planned.</>}
+        lead="This is what we plan to open to developers. None of it is available yet."
+        cta={{ href: '/contact', label: 'Tell us what you need' }}
       />
 
       <section className="page-section container">
@@ -91,9 +91,9 @@ export default function DevelopersPage() {
 
       <AnimatedSection className="page-cta container">
         <div>
-          <span className="eyebrow">Coming online</span>
-          <h2 className="display">Need early access?</h2>
-          <p>We are opening APIs and developer tools in stages. Tell us what you are building and we will prioritize your stack.</p>
+          <span className="eyebrow">Planned</span>
+          <h2 className="display">What would you connect?</h2>
+          <p>Tell us what you want to connect. It helps us decide what to build first.</p>
         </div>
         <ContactLink className="btn-dark">
           Talk to engineering <ArrowRight size={14} />

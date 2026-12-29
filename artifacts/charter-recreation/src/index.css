@@ -528,6 +528,9 @@ button { cursor: pointer; }
 .btn-plain:hover { border-color: #111316; }
 .btn-plain:active { transform: scale(.98); }
 .contact-form-actions .contact-form-status { flex-basis: 100%; min-height: 1.4em; color: #2f6b55; line-height: 1.5; }
+.contact-form-status p { margin: 0 0 6px; }
+.contact-fallback { display: flex; flex-wrap: wrap; gap: 4px 12px; font-weight: 500; color: #5f6664; }
+.contact-fallback a, .contact-fallback button { border: 0; padding: 0; background: none; font: inherit; font-weight: 700; color: #4830F8; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .job-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .job-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .job-card { display: flex; flex-direction: column; align-items: flex-start; padding: 32px 30px; }

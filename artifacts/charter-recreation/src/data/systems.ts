@@ -15,18 +15,18 @@ export const systems: System[] = [
   {
     slug: 'music-distribution',
     tag: 'MUSIC',
-    title: 'Music distribution',
-    copy: 'Send your music to every major store from one dashboard — and watch the royalties land.',
-    features: ['Release to 12+ platforms', 'Keep your masters & splits', 'Real-time stream analytics'],
+    title: 'Music releases',
+    copy: 'Get songs, credits and artwork ready for release from one place.',
+    features: ['Songs, credits and artwork', 'Keep your masters & splits', 'Store delivery is planned'],
     img: '/dfth-music-artist.jpg',
     overview:
-      'One upload delivers your catalog to Spotify, Apple Music, Boomplay, Audiomack, YouTube Music and more. Rights stay yours, splits stay clear, and royalty reporting lands in one place.',
+      'Prepare singles, EPs and albums in one place, with the credits, splits and artwork checked before release day. Delivery to music stores is planned and is not available yet.',
     highlights: [
-      { title: 'Everywhere at once', copy: 'Push singles, EPs and albums to every major store from a single release flow.' },
+      { title: 'One release flow', copy: 'Singles, EPs and albums follow the same clear steps.' },
       { title: 'Rights you keep', copy: 'Masters, splits and contracts stay documented and transparent — always yours.' },
-      { title: 'Live performance', copy: 'Streams, stores and payouts update in real time so you know what is working.' },
+      { title: 'Ready before the day', copy: 'See what is still missing while there is time to fix it.' },
     ],
-    outcomes: ['Faster worldwide releases', 'Clearer royalty visibility', 'Less admin between you and your audience'],
+    outcomes: ['Fewer mistakes in release details', 'Clear credits and splits', 'Less admin for artists and managers'],
   },
   {
     slug: 'payment-integration',
@@ -80,17 +80,17 @@ export const systems: System[] = [
     slug: 'security-suite',
     tag: 'SECURITY',
     title: 'Security suite',
-    copy: 'Protection baked into every system — encryption, access control and monitoring as standard.',
-    features: ['Threat monitoring', 'Access policies', 'Backup & recovery'],
+    copy: 'Protection planned into every system: access control, backups and safer accounts.',
+    features: ['Account checks', 'Access policies', 'Backup & recovery'],
     img: '/dfth-cybersecurity.jpg',
     overview:
-      'Protect accounts, devices and data with access control, monitoring and recovery built for teams that cannot treat security as an afterthought.',
+      'Protect accounts, devices and data with access control, checks and recovery built for teams that cannot treat security as an afterthought.',
     highlights: [
       { title: 'Access with intent', copy: 'Roles, 2FA and device controls decide who gets in — and what they can touch.' },
-      { title: 'Always watching', copy: 'Monitoring surfaces unusual sign-ins and risky activity before they spread.' },
+      { title: 'Regular checks', copy: 'We look for weak passwords, old accounts and missing updates, then help you fix them.' },
       { title: 'Recoverable by design', copy: 'Backups and recovery paths keep operations moving when something goes wrong.' },
     ],
-    outcomes: ['Stronger account hygiene', 'Faster incident response', 'Confidence that data stays yours'],
+    outcomes: ['Stronger account hygiene', 'A plan for when something goes wrong', 'Confidence that data stays yours'],
   },
   {
     slug: 'operations-hub',

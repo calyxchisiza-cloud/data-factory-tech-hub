@@ -7,6 +7,7 @@ import {
   Sparkles, UserRound, Users, Wallet,
 } from 'lucide-react';
 import { BrandLogo, SiteHeader, TalkToUs, projectFooterLinks } from '@/components/SiteLayout';
+import { projects } from '@/data/projects';
 import { TeamSection } from '@/components/TeamSection';
 import {
   AliveTilt, CountUp, PageTransition, ProgressFill, Reveal, SoftFloat, Stagger,
@@ -122,7 +123,7 @@ function Phone({ variant = 'dashboard', className = '' }: PhoneProps) {
       <div className="phone-nav"><span className="phone-logo"><Mark /></span><MoreHorizontal size={18} /></div>
       <div className="phone-title">{titles[variant]}</div>
       {variant === 'dashboard' && <>
-        <div className="balance-card"><small>ST. MARY&rsquo;S · NAIROBI</small><strong>128</strong><div className="balance-line"><span>Patient visits today</span><span>Live</span></div></div>
+        <div className="balance-card"><small>SAMPLE CLINIC</small><strong>128</strong><div className="balance-line"><span>Patient visits today</span><span>Live</span></div></div>
         <div className="quick-actions"><span><i><Users /></i>Patients</span><span><i><FileText /></i>Billing</span><span><i><BarChart3 /></i>Reports</span></div>
         <div className="phone-small-label">RECENT ACTIVITY <span>See all</span></div>
         <div className="transaction"><b className="merchant-icon">A</b><span>Amina W.<small>Check-in · 10:42 AM</small></span><strong className="incoming">Paid</strong></div>
@@ -135,32 +136,30 @@ function Phone({ variant = 'dashboard', className = '' }: PhoneProps) {
         <button className="phone-action">Release everywhere <ArrowRight size={14} /></button>
       </>}
       {variant === 'catalog' && <>
-        <div className="balance-card"><small>STREAMS THIS MONTH</small><strong>1.2M</strong><div className="balance-line"><span>Plays across 12 stores</span><span>+24%</span></div></div>
+        <div className="balance-card"><small>SAMPLE ARTIST · THIS MONTH</small><strong>1.2M</strong><div className="balance-line"><span>Plays</span><span>+24%</span></div></div>
         <div className="phone-small-label">TOP TRACKS <span>See all</span></div>
         <div className="transaction"><b className="merchant-icon">N</b><span>Neon City<small>Spotify · 420k streams</small></span><strong className="incoming">+$640</strong></div>
         <div className="transaction"><b className="merchant-icon pale">K</b><span>Kilimanjaro<small>Boomplay · 310k streams</small></span><strong className="incoming">+$480</strong></div>
         <div className="transaction"><b className="merchant-icon">S</b><span>Sunrise FM<small>Apple Music · 96k streams</small></span><strong className="incoming">+$120</strong></div>
       </>}
       {variant === 'finance' && <>
-        <div className="balance-card"><small>THIS MONTH</small><strong>$12,480<span>.00</span></strong><div className="balance-line"><span>Fees collected</span><span>+18%</span></div></div>
+        <div className="balance-card"><small>SAMPLE SCHOOL · THIS MONTH</small><strong>K8.4<span>M</span></strong><div className="balance-line"><span>Fees collected</span><span>+18%</span></div></div>
         <div className="quick-actions"><span><i><ArrowDownLeft /></i>Income</span><span><i><ArrowUpRight /></i>Expenses</span><span><i><FileText /></i>Reports</span></div>
         <div className="phone-small-label">RECENT ACTIVITY <span>See all</span></div>
-        <div className="transaction"><b className="merchant-icon">T</b><span>Term 2 fees<small>Today, 9:18 AM</small></span><strong className="incoming">+$2,400</strong></div>
-        <div className="transaction"><b className="merchant-icon pale">S</b><span>Supplier invoice<small>Yesterday</small></span><strong>−$860</strong></div>
+        <div className="transaction"><b className="merchant-icon">T</b><span>Term 2 fees<small>Today, 9:18 AM</small></span><strong className="incoming">+K240,000</strong></div>
+        <div className="transaction"><b className="merchant-icon pale">S</b><span>Supplier invoice<small>Yesterday</small></span><strong>−K86,000</strong></div>
       </>}
       {variant === 'projects' && <>
-        <div className="balance-card"><small>IN PROGRESS</small><strong>6<span> projects</span></strong><div className="balance-line"><span>Across 4 teams</span><span>On track</span></div></div>
+        <div className="balance-card"><small>OUR PROJECTS</small><strong>{projects.length}<span> projects</span></strong><div className="balance-line"><span>Open each one</span><span>Online</span></div></div>
         <div className="phone-small-label">ACTIVE WORK <span>See all</span></div>
-        {([['Clinic system', 'Rollout · 4 sites', '92'], ['School portal', 'Build · 2 terms', '64'], ['Payments API', 'Integration · 1 bank', '38']] as const).map(([name, meta, pct], i) => (
-          <div className="project-row" key={name}>
-            <span><b>{name}</b><small>{meta}</small></span>
-            <em><CountUp value={Number(pct)} suffix="%" durationSec={0.9 + i * 0.12} /></em>
-            <div className="project-bar"><ProgressFill width={`${pct}%`} /></div>
+        {projects.slice(0, 3).map((project) => (
+          <div className="project-row" key={project.slug}>
+            <span><b>{project.name}</b><small>{project.status}</small></span>
           </div>
         ))}
       </>}
       {variant === 'security' && <>
-        <div className="balance-card"><small>SECURITY CENTER</small><strong>All clear</strong><div className="balance-line"><span>Last scan · 2 min ago</span><span>Protected</span></div></div>
+        <div className="balance-card"><small>SAMPLE SECURITY SCREEN</small><strong>All clear</strong><div className="balance-line"><span>Last scan · 2 min ago</span><span>Protected</span></div></div>
         <div className="quick-actions"><span><i><Fingerprint /></i>2FA</span><span><i><Smartphone /></i>Devices</span><span><i><FileText /></i>Logs</span></div>
         <div className="phone-small-label">RECENT ACTIVITY <span>See all</span></div>
         <div className="transaction"><b className="merchant-icon pale">!</b><span>Sign-in blocked<small>Lagos · 03:12 AM</small></span><strong>Blocked</strong></div>
@@ -213,7 +212,7 @@ const partnerLogos = [
 function Logos() {
   return (
     <section className="logo-strip container" aria-label="Distribution and payment platforms">
-      <Reveal><span className="eyebrow">Every platform. Every payment.</span></Reveal>
+      <Reveal><span className="eyebrow">PayChangu for payments. Music stores are planned.</span></Reveal>
       <Stagger className="logo-row" fast>
         {partnerLogos.map((logo) => (
           <StaggerItem key={logo.name}>
@@ -238,8 +237,8 @@ function Distribution() {
   return (
     <section className="transfer section-pad" id="transfer">
       <Reveal className="transfer-top container">
-        <div><span className="eyebrow">Music distribution</span><h2 className="display">Your sound,<br />everywhere.</h2></div>
-        <p className="body-copy">Send your music to every major store from one dashboard — and watch the royalties land. <Link className="text-link" href="/services/music-distribution" style={{ display: 'inline-flex', marginTop: 12 }}>Discover more <ArrowRight size={15} /></Link></p>
+        <div><span className="eyebrow">Music releases</span><h2 className="display">Your sound,<br />ready to go.</h2></div>
+        <p className="body-copy">Prepare a release in one place: the songs, the credits and the artwork. Delivery to music stores is planned. <Link className="text-link" href="/services/music-distribution" style={{ display: 'inline-flex', marginTop: 12 }}>Discover more <ArrowRight size={15} /></Link></p>
       </Reveal>
       <Reveal className="transfer-stage" variants={scaleIn}>
         <motion.span
@@ -252,11 +251,11 @@ function Distribution() {
         <div className="transfer-phone transfer-phone-back"><Phone variant="catalog" /></div>
         <div className="transfer-phone transfer-phone-front"><Phone variant="release" /></div>
         <SoftFloat className="transfer-bubble" amplitude={4} durationMs={6500}>
-          <Music size={20} /><span>Delivered everywhere</span><b>12 stores</b>
+          <Music size={20} /><span>Release details</span><b>In one place</b>
         </SoftFloat>
       </Reveal>
       <Stagger className="feature-points container">
-        {([['01', 'Release everywhere', 'One upload sends your music to every platform your fans use.', <Globe2 />], ['02', 'Keep your rights', 'Your masters and splits stay yours — documented and transparent.', <ShieldCheck />], ['03', 'See every stream', 'Streams, stores and royalties in one clear, real-time view.', <BarChart3 />]] as const).map(([n, title, copy, icon]) => (
+        {([['01', 'Prepare your release', 'Put the songs, credits and artwork together before release day.', <Globe2 />], ['02', 'Keep your rights', 'Your masters and splits stay yours — documented and transparent.', <ShieldCheck />], ['03', 'Stores come next', 'Sending music to stores and following streams is planned.', <BarChart3 />]] as const).map(([n, title, copy, icon]) => (
           <StaggerItem as="article" className="point" key={title} variants={cardEnter}>
             <span className="point-icon">{icon}</span><small>{n}</small><h3>{title}</h3><p>{copy}</p>
           </StaggerItem>
@@ -301,7 +300,7 @@ const scenarios = [
     name: 'Your sound, worldwide',
     tab: 'Music',
     category: 'MUSIC',
-    headline: 'Release once. Reach every major store.',
+    headline: 'Songs, credits and artwork — release-ready.',
     cls: 'scenario-market',
     img: '/dfth-music-artist.jpg',
     href: '/services/music-distribution',
@@ -394,9 +393,9 @@ function IndustryGallery() {
 
 function ServiceStories() {
   const stories = [
-    { title: 'Your idea, built end to end.', copy: 'Web, mobile and internal tools — designed, engineered and shipped by a team that stays long after launch.', meta: 'Web · Mobile · Internal tools', value: 20, suffix: '+', decimals: 0, sub: 'products shipped', img: '/dfth-tech-team.jpg', tag: 'BUILD' },
+    { title: 'Your idea, built end to end.', copy: 'Web, mobile and internal tools — designed, engineered and shipped by a team that stays long after launch.', meta: 'Web · Mobile · Internal tools', value: projects.length, suffix: '', decimals: 0, sub: 'projects you can open today', img: '/dfth-tech-team.jpg', tag: 'BUILD' },
     { title: 'Your business, finally in sync.', copy: 'Health, education or retail — one system for records, billing, staff and decisions, built around how your team actually works.', meta: 'Health · Education · Retail', value: 360, suffix: '°', decimals: 0, sub: 'one view of operations', img: '/dfth-operations-team.jpg', tag: 'RUN' },
-    { title: 'Payments, wired into your systems.', copy: 'PayChangu, cards and bank transfers, integrated into the software you already run — with reconciliation handled.', meta: 'PayChangu · Cards · Bank', value: 99.9, suffix: '%', decimals: 1, sub: 'uptime on payment rails', img: '/dfth-payment-integration.jpg', tag: 'GET PAID' },
+    { title: 'Payments, wired into your systems.', copy: 'PayChangu, cards and bank transfers, integrated into the software you already run — with reconciliation handled.', meta: 'PayChangu · Cards · Bank', value: 2, suffix: '', decimals: 0, sub: 'mobile money networks, Airtel Money and TNM Mpamba', img: '/dfth-payment-integration.jpg', tag: 'GET PAID' },
   ];
   return (
     <section className="stories-wrap container" id="business">
@@ -444,8 +443,8 @@ function DarkShowcase() {
           <AliveTilt max={5} className="vault-mini-alive">
             <div className="vault-mini">
               <div className="vault-mini-icon"><Wallet size={17} /></div>
-              <span><b>Clinic rollout</b><small>4 sites · 18 staff</small></span>
-              <strong><CountUp value={92} suffix="%" /></strong>
+              <span><b>Sample clinic</b><small>Patients seen today</small></span>
+              <strong><CountUp value={18} /></strong>
               <div className="progress"><ProgressFill width="56%" /></div>
             </div>
           </AliveTilt>
@@ -459,12 +458,12 @@ function DarkShowcase() {
       <Stagger className="dark-cards container">
         <motion.article className="dark-card" variants={cardEnter} whileHover={cardHover} whileTap={cardTap}>
           <div className="dark-card-copy">
-            <span className="eyebrow">Music distribution</span>
-            <h3>Your sound,<br />on every stage.</h3>
-            <p>Release to every major platform and keep your masters, splits and royalties in one place.</p>
+            <span className="eyebrow">Music releases</span>
+            <h3>Your sound,<br />well prepared.</h3>
+            <p>Get songs, credits and artwork ready for release, and keep a clear record of who owns what.</p>
             <Link className="dark-link" href="/services/music-distribution">Discover more <ArrowRight size={14} /></Link>
           </div>
-          <div className="vault-visual"><div className="mini-vault"><span>NEW RELEASE</span><b>Neon City</b><div className="mini-progress"><ProgressFill width="100%" /></div><small>Live on 12 platforms</small></div><span className="avatar-stack"><i>Sp</i><i>Am</i><i>Bp</i></span></div>
+          <div className="vault-visual"><div className="mini-vault"><span>NEW RELEASE</span><b>Neon City</b><div className="mini-progress"><ProgressFill width="100%" /></div><small>Sample release · ready</small></div><span className="avatar-stack"><i>Sp</i><i>Am</i><i>Bp</i></span></div>
         </motion.article>
         <motion.article className="dark-card" variants={cardEnter} whileHover={cardHover} whileTap={cardTap}>
           <div className="dark-card-copy">
@@ -482,9 +481,9 @@ function DarkShowcase() {
           <h2 className="display">Your data<br />stays<br />yours.</h2>
           <p className="safety-intro">From the first line of code, our systems are built to keep your data where it belongs.</p>
           <div className="safety-list">
-            <div><span><ShieldCheck /></span><p><b>Built with protection in mind</b><small>Encryption, access control and monitoring come standard.</small></p></div>
+            <div><span><ShieldCheck /></span><p><b>Built with protection in mind</b><small>Each person has their own access, and records are backed up.</small></p></div>
             <div><span><LockKeyhole /></span><p><b>Private by design</b><small>Your data stays yours. We never sell it.</small></p></div>
-            <div><span><CircleHelp /></span><p><b>Here if you need us</b><small>A real team on call, day and night.</small></p></div>
+            <div><span><CircleHelp /></span><p><b>Here if you need us</b><small>You talk to the people who built your system.</small></p></div>
           </div>
         </Reveal>
         <Reveal variants={slideInRight} className="safety-devices" delay={0.12}>
@@ -505,10 +504,10 @@ function DarkShowcase() {
 
 function Footer() {
   const columns = [
-    { title: 'Services', links: [['Quick jobs', '/quick-jobs'], ['Software development', '/services'], ['Business systems', '/services'], ['Cybersecurity', '/services'], ['Networking & IT', '/services']] },
+    { title: 'Services', links: [['Software development', '/services'], ['Business systems', '/services'], ['Cybersecurity', '/services'], ['Networking & IT', '/services']] },
     { title: 'Projects', links: projectFooterLinks },
     { title: 'Company', links: [['Our story', '/about'], ['Team', '/about#team'], ['Industries', '/industries'], ['Careers', '/about'], ['Contact', '/contact']] },
-    { title: 'Developers', links: [['APIs', '/developers'], ['Tools & SDKs', '/developers'], ['Webhooks', '/developers'], ['Docs', '/developers']] },
+    { title: 'Quick jobs', links: [['Websites', '/quick-jobs'], ['WhatsApp', '/quick-jobs'], ['Networks and WiFi', '/quick-jobs'], ['Staff training', '/quick-jobs']] },
   ] as const;
   return (
     <>

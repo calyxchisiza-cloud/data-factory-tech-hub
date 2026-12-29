@@ -25,8 +25,8 @@ const services = [
     icon: <ShieldCheck size={22} />,
     tag: '03',
     title: 'Cybersecurity',
-    copy: 'From the first line of code, our systems are built to keep your data where it belongs — with monitoring that never sleeps.',
-    points: ['Access control & 2FA', 'Encryption by default', 'Threat monitoring'],
+    copy: 'From the first line of code, our systems are built to keep your data where it belongs.',
+    points: ['Access control & 2FA', 'Backups and recovery', 'Account and password safety'],
   },
   {
     icon: <Network size={22} />,
