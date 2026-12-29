@@ -41,6 +41,7 @@ export const projects: Project[] = [
     copy: 'Keeps a private secondary school’s fees, registers, marks and report cards in one place.',
     features: ['Fees, receipts and balances', 'Daily registers on a phone', 'Marks that become report cards'],
     img: '/projects/formtally.webp',
+    url: 'https://formtally.vercel.app',
     overview:
       'Formtally brings the bursar’s book, the class register and the mark sheets together, so nobody copies from one to another. It is a preview today, shown with a sample school. Permanent records and staff accounts come next.',
     highlights: [
