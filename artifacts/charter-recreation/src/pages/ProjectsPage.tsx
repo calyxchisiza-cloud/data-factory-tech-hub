@@ -10,7 +10,7 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="Projects"
         title={<>Projects we<br />have built.</>}
-        lead="Systems made by Data Factory Tech Hub for shops, schools, learners and artists. Open one and try it. More are on the way."
+        lead="Systems made by Data Factory Tech Hub for shops, schools, clinics, learners and artists. Open one and try it. More are on the way."
         cta={{ href: '/contact', label: 'Start a project' }}
       />
 
