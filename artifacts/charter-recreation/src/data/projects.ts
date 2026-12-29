@@ -53,7 +53,7 @@ export const projects: Project[] = [
   {
     slug: 'duewright',
     name: 'Duewright',
-    tag: 'QUOTES AND INVOICES',
+    tag: 'INVOICES',
     status: 'In testing',
     copy: 'Makes quotes, invoices and receipts that look right, go out on WhatsApp and show who still owes you.',
     features: ['Quotes the customer can accept online', 'Invoices, part payments and receipts', 'Who owes you, and how late'],
