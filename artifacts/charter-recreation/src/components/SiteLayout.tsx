@@ -20,13 +20,14 @@ import {
   Music,
   Network,
   ShieldCheck,
+  Store,
   Terminal,
   Wallet,
   Webhook,
   X,
   type LucideIcon,
 } from 'lucide-react';
-import { productPath, products } from '@/data/products';
+import { projectPath, projects, type Project } from '@/data/projects';
 import {
   AnimatePresence,
   MotionCard,
@@ -78,7 +79,7 @@ type NavLinkItem = {
 };
 
 type NavMenu = {
-  id: 'services' | 'products' | 'industries' | 'developers';
+  id: 'services' | 'projects' | 'industries' | 'developers';
   label: string;
   href: string;
   items: NavLinkItem[];
@@ -89,34 +90,25 @@ const serviceNavItems: NavLinkItem[] = [
   { title: 'Business systems', desc: 'Health, education and retail operations.', href: '/services', icon: Wallet },
   { title: 'Cybersecurity', desc: 'Encryption, access control and monitoring.', href: '/services', icon: ShieldCheck },
   { title: 'Networking & IT', desc: 'Reliable infrastructure and ongoing support.', href: '/services', icon: Network },
-  { title: 'Payment integration', desc: 'PayChangu, cards and bank transfers.', href: '/services', icon: CreditCard },
+  { title: 'Payment integration', desc: 'PayChangu, cards and bank transfers.', href: '/services/payment-integration', icon: CreditCard },
   { title: 'Managed operations', desc: 'Run, monitor and improve after launch.', href: '/services', icon: LockKeyhole },
 ];
 
-const productNavItems: NavLinkItem[] = products.map((product) => {
-  const icons: Record<string, LucideIcon> = {
-    'music-distribution': Music,
-    'payment-integration': CreditCard,
-    'clinic-systems': HeartPulse,
-    'school-systems': GraduationCap,
-    'security-suite': ShieldCheck,
-    'operations-hub': BarChart3,
-  };
-  return {
-    title: product.title,
-    desc: product.copy,
-    href: productPath(product.slug),
-    icon: icons[product.slug] ?? BarChart3,
-  };
-});
+const projectIcons: Record<string, LucideIcon> = { shopfactorium: Store, 'find-mabuku': BookOpen, sauti: Music };
+const projectNavItems: NavLinkItem[] = projects.map((project) => ({
+  title: project.name,
+  desc: project.copy,
+  href: projectPath(project.slug),
+  icon: projectIcons[project.slug] ?? Boxes,
+}));
 
 const industryNavItems: NavLinkItem[] = [
-  { title: 'Healthcare', desc: 'Clinics and hospitals — records in one system.', href: '/products/clinic-systems', icon: HeartPulse },
-  { title: 'Education', desc: 'Fees, results and campus portals.', href: '/products/school-systems', icon: GraduationCap },
-  { title: 'Payments & retail', desc: 'PayChangu and till systems, built in.', href: '/products/payment-integration', icon: CreditCard },
-  { title: 'Music & media', desc: 'Distribution to every major store.', href: '/products/music-distribution', icon: Music },
-  { title: 'Security-first orgs', desc: 'Protection locked down by design.', href: '/products/security-suite', icon: ShieldCheck },
-  { title: 'Growing businesses', desc: 'One view of finance, people and delivery.', href: '/products/operations-hub', icon: BarChart3 },
+  { title: 'Healthcare', desc: 'Clinics and hospitals — records in one system.', href: '/services/clinic-systems', icon: HeartPulse },
+  { title: 'Education', desc: 'Fees, results and campus portals.', href: '/services/school-systems', icon: GraduationCap },
+  { title: 'Payments & retail', desc: 'PayChangu and till systems, built in.', href: '/services/payment-integration', icon: CreditCard },
+  { title: 'Music & media', desc: 'Distribution to every major store.', href: '/services/music-distribution', icon: Music },
+  { title: 'Security-first orgs', desc: 'Protection locked down by design.', href: '/services/security-suite', icon: ShieldCheck },
+  { title: 'Growing businesses', desc: 'One view of finance, people and delivery.', href: '/services/operations-hub', icon: BarChart3 },
 ];
 
 const developerNavItems: NavLinkItem[] = [
@@ -130,7 +122,7 @@ const developerNavItems: NavLinkItem[] = [
 
 const navMenus: NavMenu[] = [
   { id: 'services', label: 'Services', href: '/services', items: serviceNavItems },
-  { id: 'products', label: 'Products', href: '/products', items: productNavItems },
+  { id: 'projects', label: 'Projects', href: '/projects', items: projectNavItems },
   { id: 'industries', label: 'Industries', href: '/industries', items: industryNavItems },
   { id: 'developers', label: 'Developers', href: '/developers', items: developerNavItems },
 ];
@@ -422,7 +414,7 @@ export function TalkToUs({ id = 'get-started' }: { id?: string }) {
           <span className="eyebrow">Talk to us</span>
           <h2 className="display">Ready when<br />you are.</h2>
           <p>
-            Share the problem, the product, or the idea. Reach us on WhatsApp, email, or Instagram —
+            Share the problem, the project, or the idea. Reach us on WhatsApp, email, or Instagram —
             or open the contact page to send a full brief.
           </p>
           <ContactLink className="btn-dark talk-to-us-cta">
@@ -457,6 +449,16 @@ export function TalkToUs({ id = 'get-started' }: { id?: string }) {
   );
 }
 
+/** The newest projects, then the full list. */
+export const projectFooterLinks: [string, string][] = [
+  ...projects.slice(0, 4).map((project): [string, string] => [project.name, projectPath(project.slug)]),
+  ['All projects', '/projects'],
+];
+
+export function ProjectStatus({ status }: { status: Project['status'] }) {
+  return <span className={`project-status${status === 'Live' ? ' is-live' : ''}`}>{status}</span>;
+}
+
 export function SiteFooter({ showContact = true }: { showContact?: boolean }) {
   const columns = [
     {
@@ -469,13 +471,8 @@ export function SiteFooter({ showContact = true }: { showContact?: boolean }) {
       ],
     },
     {
-      title: 'Products',
-      links: [
-        ['Music distribution', '/products/music-distribution'],
-        ['Payment integration', '/products/payment-integration'],
-        ['Clinic systems', '/products/clinic-systems'],
-        ['School systems', '/products/school-systems'],
-      ],
+      title: 'Projects',
+      links: projectFooterLinks,
     },
     {
       title: 'Company',

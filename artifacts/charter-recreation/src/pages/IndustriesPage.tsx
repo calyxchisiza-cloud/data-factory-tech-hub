@@ -10,7 +10,7 @@ const industries = [
     stat: 'Records, billing and care — one system',
     copy: 'Paperless clinics with live patient flow, billing that reconciles, and staff tools that stay simple under pressure.',
     img: '/dfth-health-systems.jpg',
-    productHref: '/products/clinic-systems',
+    productHref: '/services/clinic-systems',
     productLabel: 'Open clinic systems',
   },
   {
@@ -19,7 +19,7 @@ const industries = [
     stat: 'Fees, results, one portal',
     copy: 'Connect admissions, fees, results and parent communication so campuses stop juggling disconnected tools.',
     img: '/dfth-education-systems.jpg',
-    productHref: '/products/school-systems',
+    productHref: '/services/school-systems',
     productLabel: 'Open school systems',
   },
   {
@@ -28,7 +28,7 @@ const industries = [
     stat: 'PayChangu, built in',
     copy: 'Till, online and payout rails that settle themselves — designed for African payment realities.',
     img: '/dfth-payment-integration.jpg',
-    productHref: '/products/payment-integration',
+    productHref: '/services/payment-integration',
     productLabel: 'Open payment integration',
   },
   {
@@ -37,7 +37,7 @@ const industries = [
     stat: 'On every major store',
     copy: 'Distribution, rights and royalties for artists and labels who want global reach without losing control.',
     img: '/dfth-music-artist.jpg',
-    productHref: '/products/music-distribution',
+    productHref: '/services/music-distribution',
     productLabel: 'Open music distribution',
   },
   {
@@ -46,7 +46,7 @@ const industries = [
     stat: 'Locked down by design',
     copy: 'For teams where data trust is non-negotiable — encryption, access and monitoring from day one.',
     img: '/dfth-cybersecurity.jpg',
-    productHref: '/products/security-suite',
+    productHref: '/services/security-suite',
     productLabel: 'Open security suite',
   },
   {
@@ -55,7 +55,7 @@ const industries = [
     stat: 'One view of everything',
     copy: 'Finance, people and delivery in sync — so leadership sees the business as it actually runs.',
     img: '/dfth-operations-team.jpg',
-    productHref: '/products/operations-hub',
+    productHref: '/services/operations-hub',
     productLabel: 'Open operations hub',
   },
 ];

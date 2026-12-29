@@ -6,7 +6,7 @@ import {
   LockKeyhole, MoreHorizontal, Music, ShieldCheck, Smartphone,
   Sparkles, UserRound, Users, Wallet,
 } from 'lucide-react';
-import { BrandLogo, SiteHeader, TalkToUs } from '@/components/SiteLayout';
+import { BrandLogo, SiteHeader, TalkToUs, projectFooterLinks } from '@/components/SiteLayout';
 import { TeamSection } from '@/components/TeamSection';
 import {
   AliveTilt, CountUp, PageTransition, ProgressFill, Reveal, SoftFloat, Stagger,
@@ -239,7 +239,7 @@ function Distribution() {
     <section className="transfer section-pad" id="transfer">
       <Reveal className="transfer-top container">
         <div><span className="eyebrow">Music distribution</span><h2 className="display">Your sound,<br />everywhere.</h2></div>
-        <p className="body-copy">Send your music to every major store from one dashboard — and watch the royalties land. <Link className="text-link" href="/products/music-distribution" style={{ display: 'inline-flex', marginTop: 12 }}>Discover more <ArrowRight size={15} /></Link></p>
+        <p className="body-copy">Send your music to every major store from one dashboard — and watch the royalties land. <Link className="text-link" href="/services/music-distribution" style={{ display: 'inline-flex', marginTop: 12 }}>Discover more <ArrowRight size={15} /></Link></p>
       </Reveal>
       <Reveal className="transfer-stage" variants={scaleIn}>
         <motion.span
@@ -274,7 +274,7 @@ const scenarios = [
     headline: 'Records, billing and care — one system.',
     cls: 'scenario-trip',
     img: '/dfth-health-systems.jpg',
-    href: '/products/clinic-systems',
+    href: '/services/clinic-systems',
     cta: 'Explore Clinics',
   },
   {
@@ -284,7 +284,7 @@ const scenarios = [
     headline: 'Fees, results and parents — one portal.',
     cls: 'scenario-dinner',
     img: '/dfth-education-systems.jpg',
-    href: '/products/school-systems',
+    href: '/services/school-systems',
     cta: 'Explore Schools',
   },
   {
@@ -294,7 +294,7 @@ const scenarios = [
     headline: 'PayChangu, cards and payouts — built in.',
     cls: 'scenario-daily',
     img: '/dfth-payment-integration.jpg',
-    href: '/products/payment-integration',
+    href: '/services/payment-integration',
     cta: 'Explore Payments',
   },
   {
@@ -304,7 +304,7 @@ const scenarios = [
     headline: 'Release once. Reach every major store.',
     cls: 'scenario-market',
     img: '/dfth-music-artist.jpg',
-    href: '/products/music-distribution',
+    href: '/services/music-distribution',
     cta: 'Explore Music',
   },
   {
@@ -314,7 +314,7 @@ const scenarios = [
     headline: 'Encryption and access — locked down by design.',
     cls: 'scenario-together',
     img: '/dfth-cybersecurity.jpg',
-    href: '/products/security-suite',
+    href: '/services/security-suite',
     cta: 'Explore Security',
   },
 ] as const;
@@ -335,7 +335,7 @@ function IndustryGallery() {
           <span className="eyebrow">Built for Africa</span>
           <h2 className="display">Built for every industry.</h2>
           <p className="scenario-lead">
-            Find the product that fits your industry — with the right tools for clinics, campuses, payments, music and security.
+            Find the system that fits your industry — with the right tools for clinics, campuses, payments, music and security.
           </p>
         </div>
         <div className="scenario-tabs" role="tablist" aria-label="Industries">
@@ -440,7 +440,7 @@ function DarkShowcase() {
           <span className="eyebrow">Your operations, organized</span>
           <h3 className="display">Every system.<br />One place.</h3>
           <p>Finance, patients, students, stock — bring every part of your operation into one system your team actually enjoys using.</p>
-          <Link href="/products" className="dark-link">See our systems <ArrowRight size={14} /></Link>
+          <Link href="/projects" className="dark-link">See our projects <ArrowRight size={14} /></Link>
           <AliveTilt max={5} className="vault-mini-alive">
             <div className="vault-mini">
               <div className="vault-mini-icon"><Wallet size={17} /></div>
@@ -462,7 +462,7 @@ function DarkShowcase() {
             <span className="eyebrow">Music distribution</span>
             <h3>Your sound,<br />on every stage.</h3>
             <p>Release to every major platform and keep your masters, splits and royalties in one place.</p>
-            <Link className="dark-link" href="/products/music-distribution">Discover more <ArrowRight size={14} /></Link>
+            <Link className="dark-link" href="/services/music-distribution">Discover more <ArrowRight size={14} /></Link>
           </div>
           <div className="vault-visual"><div className="mini-vault"><span>NEW RELEASE</span><b>Neon City</b><div className="mini-progress"><ProgressFill width="100%" /></div><small>Live on 12 platforms</small></div><span className="avatar-stack"><i>Sp</i><i>Am</i><i>Bp</i></span></div>
         </motion.article>
@@ -471,7 +471,7 @@ function DarkShowcase() {
             <span className="eyebrow">Payment integration</span>
             <h3>Payments that<br />settle themselves.</h3>
             <p>PayChangu, cards and bank transfers, wired into the systems you already run.</p>
-            <Link className="dark-link" href="/products/payment-integration">Discover more <ArrowRight size={14} /></Link>
+            <Link className="dark-link" href="/services/payment-integration">Discover more <ArrowRight size={14} /></Link>
           </div>
           <div className="schedule-visual"><span className="schedule-date">MON<br /><b>24</b></span><div className="schedule-line"><i /><span><b>Payroll</b><small>Monthly · reconciled</small></span><strong>−$1,240</strong></div><div className="schedule-line"><i /><span><b>Store payouts</b><small>Weekly · automated</small></span><strong>+$860</strong></div></div>
         </motion.article>
@@ -506,7 +506,7 @@ function DarkShowcase() {
 function Footer() {
   const columns = [
     { title: 'Services', links: [['Software development', '/services'], ['Business systems', '/services'], ['Cybersecurity', '/services'], ['Networking & IT', '/services']] },
-    { title: 'Products', links: [['Music distribution', '/products/music-distribution'], ['Payment integration', '/products/payment-integration'], ['Clinic systems', '/products/clinic-systems'], ['School systems', '/products/school-systems']] },
+    { title: 'Projects', links: projectFooterLinks },
     { title: 'Company', links: [['Our story', '/about'], ['Team', '/about#team'], ['Industries', '/industries'], ['Careers', '/about'], ['Contact', '/contact']] },
     { title: 'Developers', links: [['APIs', '/developers'], ['Tools & SDKs', '/developers'], ['Webhooks', '/developers'], ['Docs', '/developers']] },
   ] as const;

@@ -1,4 +1,5 @@
-export type Product = {
+/** Kinds of systems we build for clients. Shown under Services. Finished projects are in projects.ts. */
+export type System = {
   slug: string;
   tag: string;
   title: string;
@@ -10,7 +11,7 @@ export type Product = {
   outcomes: string[];
 };
 
-export const products: Product[] = [
+export const systems: System[] = [
   {
     slug: 'music-distribution',
     tag: 'MUSIC',
@@ -79,7 +80,7 @@ export const products: Product[] = [
     slug: 'security-suite',
     tag: 'SECURITY',
     title: 'Security suite',
-    copy: 'Protection baked into every product — encryption, access control and monitoring as standard.',
+    copy: 'Protection baked into every system — encryption, access control and monitoring as standard.',
     features: ['Threat monitoring', 'Access policies', 'Backup & recovery'],
     img: '/dfth-cybersecurity.jpg',
     overview:
@@ -109,11 +110,11 @@ export const products: Product[] = [
   },
 ];
 
-export function getProduct(slug: string | undefined) {
+export function getSystem(slug: string | undefined) {
   if (!slug) return undefined;
-  return products.find((product) => product.slug === slug);
+  return systems.find((system) => system.slug === slug);
 }
 
-export function productPath(slug: string) {
-  return `/products/${slug}`;
+export function systemPath(slug: string) {
+  return `/services/${slug}`;
 }

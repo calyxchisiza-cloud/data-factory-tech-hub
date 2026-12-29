@@ -1,0 +1,72 @@
+/** Every project on the Projects page, the menu and the footer comes from this list.
+ *  To add one: put its picture in public/projects and add an entry here. */
+export type Project = {
+  slug: string;
+  name: string;
+  tag: string;
+  /** Where the project really is today, in a word or two. */
+  status: 'Live' | 'In testing' | 'Preview';
+  copy: string;
+  features: string[];
+  img: string;
+  url: string;
+  overview: string;
+  highlights: { title: string; copy: string }[];
+};
+
+export const projects: Project[] = [
+  {
+    slug: 'shopfactorium',
+    name: 'ShopFactorium',
+    tag: 'SHOPS',
+    status: 'In testing',
+    copy: 'Runs a whole shop from a phone or computer — sales, stock, credit, expenses and staff.',
+    features: ['Keeps selling without internet', 'Stock and customer credit', 'A separate PIN for each person'],
+    img: '/projects/shopfactorium.webp',
+    url: 'https://shopfactorium.vercel.app',
+    overview:
+      'ShopFactorium replaces the notebook and calculator. Sell from a phone or computer, see what is left on the shelf, know who owes you, and check how the business did today or this month.',
+    highlights: [
+      { title: 'Works offline', copy: 'Sales are kept on the phone when the internet is off, then sent when it returns.' },
+      { title: 'Made for the counter', copy: 'Find or scan a product, take the payment and give a receipt.' },
+      { title: 'The owner stays in control', copy: 'Owner, manager and cashier each see only what their work needs.' },
+    ],
+  },
+  {
+    slug: 'find-mabuku',
+    name: 'Find Mabuku',
+    tag: 'EDUCATION',
+    status: 'Live',
+    copy: 'Malawi’s textbooks, past papers and revision guides, free to read in one place.',
+    features: ['Textbooks for Form 1 to 4', 'MANEB past papers', 'Read online or save for later'],
+    img: '/projects/find-mabuku.webp',
+    url: 'https://findmabuku.online',
+    overview:
+      'Find Mabuku brings textbooks, past papers, syllabi and revision guides together, so learners can search by subject or form and start reading straight away.',
+    highlights: [
+      { title: 'Easy to search', copy: 'Look up a subject, form or title and open the book in the browser.' },
+      { title: 'Past papers included', copy: 'MANEB papers sit next to the books learners use to revise.' },
+      { title: 'Study offline', copy: 'Save books and keep reading when there is no internet.' },
+    ],
+  },
+  {
+    slug: 'sauti',
+    name: 'Sauti',
+    tag: 'MUSIC',
+    status: 'Preview',
+    copy: 'Helps independent artists in Malawi get their music ready for release.',
+    features: ['Release details and artwork', 'Singles, EPs and albums', 'For solo artists and groups'],
+    img: '/projects/sauti.webp',
+    url: 'https://sauti-alpha.vercel.app',
+    overview:
+      'Sauti gives artists and their managers one place to prepare a release: the song details, the credits and the artwork. It is a preview today, and music delivery comes next.',
+    highlights: [
+      { title: 'Prepare first', copy: 'Draft the release and check the credits before paying for anything.' },
+      { title: 'Room for a team', copy: 'Planned for solo artists, bands and the managers who work with them.' },
+      { title: 'Local payments', copy: 'Plans are priced in kwacha and designed for Airtel Money, TNM Mpamba and cards.' },
+    ],
+  },
+];
+
+export const getProject = (slug: string | undefined) => projects.find((project) => project.slug === slug);
+export const projectPath = (slug: string) => `/projects/${slug}`;

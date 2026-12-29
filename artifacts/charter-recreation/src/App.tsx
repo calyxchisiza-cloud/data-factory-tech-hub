@@ -1,5 +1,5 @@
 import { AnimatePresence } from 'framer-motion';
-import { Route, Router, Switch, useLocation } from 'wouter';
+import { Redirect, Route, Router, Switch, useLocation } from 'wouter';
 import DataFactoryPage from './components/DataFactoryPage';
 import { ScrollToTop } from './components/ScrollToTop';
 import AboutPage from './pages/AboutPage';
@@ -7,9 +7,10 @@ import ContactPage from './pages/ContactPage';
 import DevelopersPage from './pages/DevelopersPage';
 import IndustriesPage from './pages/IndustriesPage';
 import NotFound from './pages/not-found';
-import ProductDetailPage from './pages/ProductDetailPage';
-import ProductsPage from './pages/ProductsPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
+import ProjectsPage from './pages/ProjectsPage';
 import ServicesPage from './pages/ServicesPage';
+import SystemDetailPage from './pages/SystemDetailPage';
 
 const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '') || '';
 
@@ -23,8 +24,12 @@ function AnimatedRoutes() {
         <Route path="/" component={DataFactoryPage} />
         <Route path="/services" component={ServicesPage} />
         <Route path="/developers" component={DevelopersPage} />
-        <Route path="/products/:slug" component={ProductDetailPage} />
-        <Route path="/products" component={ProductsPage} />
+        <Route path="/services/:slug" component={SystemDetailPage} />
+        <Route path="/projects/:slug" component={ProjectDetailPage} />
+        <Route path="/projects" component={ProjectsPage} />
+        {/* Links shared before "Products" became "Projects" */}
+        <Route path="/products/:slug">{({ slug }) => <Redirect to={`/services/${slug}`} replace />}</Route>
+        <Route path="/products"><Redirect to="/projects" replace /></Route>
         <Route path="/industries" component={IndustriesPage} />
         <Route path="/about" component={AboutPage} />
         <Route path="/contact" component={ContactPage} />

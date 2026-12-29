@@ -425,6 +425,14 @@ button { cursor: pointer; }
 .product-copy h2 a { color: inherit; }
 .product-copy h2 a:hover { color: #4830F8; }
 .product-open-link { margin-top: 8px; }
+.project-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.project-status { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #efecff; color: #4830F8; }
+.project-status.is-live { background: #e6f4ec; color: #1f6b45; }
+.project-more { margin-top: 8px; border-bottom: 0; color: #4830F8; }
+/* Pictures of real screens: always whole, never cropped at the sides. */
+.product-media.project-media, .product-detail-media.project-media { min-height: 0; aspect-ratio: 8 / 5; border: 1px solid #e7e9e8; }
+.project-media img { min-height: 0 !important; height: 100%; object-fit: cover; object-position: top; }
+.product-row.is-reverse .project-media-slot { order: 1; }
 .back-link { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #6f7574; margin-bottom: 18px; }
 .back-link:hover { color: #4830F8; }
 .product-detail-hero .page-cta-actions { margin-top: 8px; }
@@ -496,7 +504,7 @@ button { cursor: pointer; }
   .page-grid, .industry-grid, .about-pillars, .team-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-timeline { grid-template-columns: repeat(2, 1fr); }
   .product-row, .about-intro, .product-detail-layout { grid-template-columns: 1fr; gap: 24px; }
-  .product-row.is-reverse .product-copy, .product-row.is-reverse .product-media { order: initial; }
+  .product-row.is-reverse .product-copy, .product-row.is-reverse .product-media, .product-row.is-reverse .project-media-slot { order: initial; }
   .page-cta { flex-direction: column; align-items: flex-start; padding: 32px 24px; }
   .related-products { grid-template-columns: 1fr 1fr; }
 }

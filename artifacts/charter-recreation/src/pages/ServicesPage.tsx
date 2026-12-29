@@ -3,7 +3,8 @@ import {
   ArrowRight, Code2, Globe2, LockKeyhole, Network, ShieldCheck, Wallet,
 } from 'lucide-react';
 import { AnimatedSection, ContactLink, PageHero, PageShell } from '@/components/SiteLayout';
-import { Stagger, cardEnter, cardHover, cardTap, motion } from '@/lib/motion';
+import { systemPath, systems } from '@/data/systems';
+import { Reveal, Stagger, cardEnter, cardHover, cardTap, motion } from '@/lib/motion';
 
 const services = [
   {
@@ -88,6 +89,27 @@ export default function ServicesPage() {
                 ))}
               </ul>
             </motion.article>
+          ))}
+        </Stagger>
+      </section>
+
+      <section className="page-section container" id="systems">
+        <Reveal className="page-section-head">
+          <span className="eyebrow">Systems we build</span>
+          <h2 className="display">Made around your work.</h2>
+        </Reveal>
+        <Stagger className="related-products" amount={0.12}>
+          {systems.map((item) => (
+            <motion.div key={item.slug} variants={cardEnter} whileHover={cardHover}>
+              <Link className="related-product" href={systemPath(item.slug)}>
+                <img src={item.img} alt="" loading="lazy" decoding="async" />
+                <span className="eyebrow">{item.tag}</span>
+                <strong>{item.title}</strong>
+                <span className="text-link">
+                  Read more <ArrowRight size={14} />
+                </span>
+              </Link>
+            </motion.div>
           ))}
         </Stagger>
       </section>
