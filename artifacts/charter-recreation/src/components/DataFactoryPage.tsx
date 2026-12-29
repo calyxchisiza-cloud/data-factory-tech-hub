@@ -505,7 +505,7 @@ function DarkShowcase() {
 
 function Footer() {
   const columns = [
-    { title: 'Services', links: [['Software development', '/services'], ['Business systems', '/services'], ['Cybersecurity', '/services'], ['Networking & IT', '/services']] },
+    { title: 'Services', links: [['Quick jobs', '/quick-jobs'], ['Software development', '/services'], ['Business systems', '/services'], ['Cybersecurity', '/services'], ['Networking & IT', '/services']] },
     { title: 'Projects', links: projectFooterLinks },
     { title: 'Company', links: [['Our story', '/about'], ['Team', '/about#team'], ['Industries', '/industries'], ['Careers', '/about'], ['Contact', '/contact']] },
     { title: 'Developers', links: [['APIs', '/developers'], ['Tools & SDKs', '/developers'], ['Webhooks', '/developers'], ['Docs', '/developers']] },

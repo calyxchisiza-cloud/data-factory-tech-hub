@@ -7,6 +7,7 @@ import ContactPage from './pages/ContactPage';
 import DevelopersPage from './pages/DevelopersPage';
 import IndustriesPage from './pages/IndustriesPage';
 import NotFound from './pages/not-found';
+import QuickJobsPage from './pages/QuickJobsPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ServicesPage from './pages/ServicesPage';
@@ -23,6 +24,7 @@ function AnimatedRoutes() {
       <Switch location={path} key={path}>
         <Route path="/" component={DataFactoryPage} />
         <Route path="/services" component={ServicesPage} />
+        <Route path="/quick-jobs" component={QuickJobsPage} />
         <Route path="/developers" component={DevelopersPage} />
         <Route path="/services/:slug" component={SystemDetailPage} />
         <Route path="/projects/:slug" component={ProjectDetailPage} />

@@ -9,6 +9,7 @@ import {
   ChevronDown,
   Code2,
   CreditCard,
+  Globe2,
   GraduationCap,
   HeartPulse,
   Instagram,
@@ -86,6 +87,7 @@ type NavMenu = {
 };
 
 const serviceNavItems: NavLinkItem[] = [
+  { title: 'Quick jobs', desc: 'Websites, WhatsApp, networks and staff training.', href: '/quick-jobs', icon: Globe2 },
   { title: 'Software development', desc: 'Web, mobile and internal tools, end to end.', href: '/services', icon: Code2 },
   { title: 'Business systems', desc: 'Health, education and retail operations.', href: '/services', icon: Wallet },
   { title: 'Cybersecurity', desc: 'Encryption, access control and monitoring.', href: '/services', icon: ShieldCheck },
@@ -464,6 +466,7 @@ export function SiteFooter({ showContact = true }: { showContact?: boolean }) {
     {
       title: 'Services',
       links: [
+        ['Quick jobs', '/quick-jobs'],
         ['Software development', '/services'],
         ['Business systems', '/services'],
         ['Cybersecurity', '/services'],

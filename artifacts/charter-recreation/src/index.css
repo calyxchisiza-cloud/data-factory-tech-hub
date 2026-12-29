@@ -522,3 +522,22 @@ button { cursor: pointer; }
   .product-detail-media, .product-detail-media img { min-height: 260px; }
   .about-intro-media, .about-intro-media img { min-height: 260px; }
 }
+
+/* Quick jobs, and the contact form's second button */
+.btn-plain { border: 1px solid #d5d9d7; color: #111316; background: #fff; border-radius: 999px; padding: 12px 20px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 12px; transition: transform .16s cubic-bezier(0.22, 1, 0.36, 1), border-color .16s; }
+.btn-plain:hover { border-color: #111316; }
+.btn-plain:active { transform: scale(.98); }
+.contact-form-actions .contact-form-status { flex-basis: 100%; min-height: 1.4em; color: #2f6b55; line-height: 1.5; }
+.job-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.job-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.job-card { display: flex; flex-direction: column; align-items: flex-start; padding: 32px 30px; }
+.job-card h2 { font-size: 24px; }
+.job-card p, .job-card li, .job-card dd { font-size: 14px; }
+.job-card dl { display: grid; gap: 10px; width: 100%; margin: 22px 0 8px; padding-top: 18px; border-top: 1px solid #eceeed; }
+.job-card dl div { display: grid; grid-template-columns: 74px 1fr; gap: 12px; }
+.job-card dt { font-size: 13px; font-weight: 700; color: #111316; line-height: 1.6; }
+.job-card dd { margin: 0; color: #5f6664; line-height: 1.5; }
+.job-card .text-link { margin-top: auto; font-size: 13px; color: #4830F8; border-bottom: 0; padding-top: 14px; }
+@media (max-width: 1000px) { .job-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .job-grid, .job-steps { grid-template-columns: 1fr; } .job-card { padding: 26px 22px; } }
+@media (max-width: 800px) { .header-cta { padding-left: 8px; padding-right: 8px; gap: 6px; } }

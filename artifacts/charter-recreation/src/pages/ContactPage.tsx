@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, Instagram, Mail, MessageCircle, Send } from 'lucide-react';
+import { useSearch } from 'wouter';
+import { ArrowRight, Instagram, Mail, MessageCircle } from 'lucide-react';
 import { PageHero, PageShell } from '@/components/SiteLayout';
-import { Reveal, Stagger, StaggerItem, easeOut, motion } from '@/lib/motion';
+import { Reveal, Stagger, StaggerItem } from '@/lib/motion';
 
 const channels = [
   {
@@ -27,35 +28,27 @@ const channels = [
   },
 ] as const;
 
-type FormState = 'idle' | 'sending' | 'success' | 'error';
+type Draft = { name: string; subject: string; message: string };
+
+const write = ({ name, subject, message }: Draft) => `Hello Data Factory Tech Hub, my name is ${name}.\n\nAbout: ${subject}\n\n${message}`;
 
 export default function ContactPage() {
-  const [status, setStatus] = useState<FormState>('idle');
+  const about = new URLSearchParams(useSearch()).get('about') ?? '';
+  const [opened, setOpened] = useState<'WhatsApp' | 'your email app' | null>(null);
 
-  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  /** There is no form server: the message opens, already written, in the visitor's own WhatsApp or email. */
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    setStatus('sending');
-
-    try {
-      const body = new URLSearchParams();
-      data.forEach((value, key) => {
-        body.append(key, String(value));
-      });
-
-      const response = await fetch('/__forms.html', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString(),
-      });
-
-      if (!response.ok) throw new Error('Submit failed');
-      form.reset();
-      setStatus('success');
-    } catch {
-      setStatus('error');
+    const data = new FormData(event.currentTarget);
+    const field = (key: keyof Draft) => String(data.get(key) ?? '').trim();
+    const draft: Draft = { name: field('name'), subject: field('subject'), message: field('message') };
+    const byEmail = ((event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null)?.value === 'email';
+    if (byEmail) {
+      window.location.href = `mailto:calyxchisiza@gmail.com?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(write(draft))}`;
+    } else {
+      window.open(`https://wa.me/265991688602?text=${encodeURIComponent(write(draft))}`, '_blank', 'noopener');
     }
+    setOpened(byEmail ? 'your email app' : 'WhatsApp');
   };
 
   return (
@@ -71,7 +64,7 @@ export default function ContactPage() {
           <span className="eyebrow">Reach us directly</span>
           <h2 className="display">Contact details</h2>
           <p>
-            Prefer a quick message? Use WhatsApp, email, or Instagram. For project briefs, the form works best.
+            Prefer a quick message? Use WhatsApp, email, or Instagram. The form writes the message for you.
           </p>
           <Stagger className="contact-channel-list" fast>
             {channels.map((channel) => {
@@ -101,71 +94,32 @@ export default function ContactPage() {
         <Reveal className="contact-form-wrap" delay={0.08}>
           <span className="eyebrow">Send a message</span>
           <h2 className="display">Contact form</h2>
-          <form
-            className="contact-form"
-            name="contact"
-            method="POST"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
-            onSubmit={onSubmit}
-          >
-            <input type="hidden" name="form-name" value="contact" />
-            <p className="contact-honeypot" aria-hidden="true">
-              <label>
-                Don’t fill this out:
-                <input name="bot-field" tabIndex={-1} autoComplete="off" />
-              </label>
-            </p>
-
+          <form className="contact-form" onSubmit={onSubmit}>
             <label className="contact-field">
               <span>Name</span>
               <input type="text" name="name" required placeholder="Your name" autoComplete="name" />
             </label>
 
             <label className="contact-field">
-              <span>Email</span>
-              <input type="email" name="email" required placeholder="you@company.com" autoComplete="email" />
-            </label>
-
-            <label className="contact-field">
-              <span>Phone / WhatsApp</span>
-              <input type="tel" name="phone" placeholder="Optional" autoComplete="tel" />
-            </label>
-
-            <label className="contact-field">
-              <span>Subject</span>
-              <input type="text" name="subject" required placeholder="What do you need built?" />
+              <span>What is it about?</span>
+              <input type="text" name="subject" required defaultValue={about} key={about} placeholder="A website, training, a system" />
             </label>
 
             <label className="contact-field contact-field-full">
               <span>Message</span>
-              <textarea name="message" required rows={5} placeholder="Tell us about your project, timeline, and goals." />
+              <textarea name="message" required rows={5} maxLength={1500} placeholder="What do you need, and when?" />
             </label>
 
             <div className="contact-form-actions">
-              <button className="btn-dark" type="submit" disabled={status === 'sending'}>
-                {status === 'sending' ? 'Sending…' : 'Send message'} <Send size={14} />
+              <button className="btn-dark" type="submit" value="whatsapp">
+                Send on WhatsApp <MessageCircle size={14} />
               </button>
-              {status === 'success' && (
-                <motion.p
-                  className="contact-form-status is-success"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, ease: easeOut }}
-                >
-                  Message sent. We will get back to you soon.
-                </motion.p>
-              )}
-              {status === 'error' && (
-                <motion.p
-                  className="contact-form-status is-error"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, ease: easeOut }}
-                >
-                  Something went wrong. Email us at calyxchisiza@gmail.com or try WhatsApp.
-                </motion.p>
-              )}
+              <button className="btn-plain" type="submit" value="email">
+                Send by email <Mail size={14} />
+              </button>
+              <p className="contact-form-status" role="status">
+                {opened ? `Your message is ready in ${opened}. Press send there to finish. If nothing opened, use the contact details on this page.` : ''}
+              </p>
             </div>
           </form>
         </Reveal>
