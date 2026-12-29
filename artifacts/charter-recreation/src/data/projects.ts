@@ -37,17 +37,34 @@ export const projects: Project[] = [
     slug: 'formtally',
     name: 'Formtally',
     tag: 'SCHOOLS',
-    status: 'Preview',
+    status: 'In testing',
     copy: 'Keeps a private secondary school’s fees, registers, marks and report cards in one place.',
     features: ['Fees, receipts and balances', 'Daily registers on a phone', 'Marks that become report cards'],
     img: '/projects/formtally.webp',
     url: 'https://formtally.vercel.app',
     overview:
-      'Formtally brings the bursar’s book, the class register and the mark sheets together, so nobody copies from one to another. It is a preview today, shown with a sample school. Permanent records and staff accounts come next.',
+      'Formtally brings the bursar’s book, the class register and the mark sheets together, so nobody copies from one to another. A school can open its own account, add its staff and keep permanent records. It is still being tested.',
     highlights: [
       { title: 'Report cards from the marks', copy: 'Teachers type each mark once. Totals, grades and positions are worked out for the whole class.' },
       { title: 'Everyone sees their part', copy: 'Teachers do not see fees, and the bursar does not see marks.' },
       { title: 'Clear fee balances', copy: 'Each payment gets a receipt, and the family’s balance changes straight away.' },
+    ],
+  },
+  {
+    slug: 'duewright',
+    name: 'Duewright',
+    tag: 'QUOTES AND INVOICES',
+    status: 'In testing',
+    copy: 'Makes quotes, invoices and receipts that look right, go out on WhatsApp and show who still owes you.',
+    features: ['Quotes the customer can accept online', 'Invoices, part payments and receipts', 'Who owes you, and how late'],
+    img: '/projects/duewright.webp',
+    url: 'https://duewright.vercel.app',
+    overview:
+      'Duewright works like the duplicate book you already know: a white quote, a yellow invoice and a pink receipt. Details are typed once, and each paper follows from the one before it. Its papers are not MRA tax invoices, but the MRA number can be written on them.',
+    highlights: [
+      { title: 'The customer answers online', copy: 'They open a link, see the quote and say yes or no. They do not need an account.' },
+      { title: 'Nothing typed twice', copy: 'An accepted quote becomes the invoice, and each payment makes its own receipt.' },
+      { title: 'Works offline', copy: 'Papers made without internet are kept on the phone and get their numbers when it returns.' },
     ],
   },
   {
