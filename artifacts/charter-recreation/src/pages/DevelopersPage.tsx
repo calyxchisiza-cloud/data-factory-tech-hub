@@ -7,7 +7,7 @@ const developerServices = [
     icon: <Braces size={22} />,
     tag: '01',
     title: 'APIs',
-    copy: 'REST and event-driven endpoints for payments, systems and media — documented, versioned and ready to ship against.',
+    copy: 'REST and event-driven endpoints for payments, systems and media. Documented, versioned and ready to ship against.',
     points: ['Auth & rate limits', 'Versioned endpoints', 'Clear error contracts'],
   },
   {
@@ -28,14 +28,14 @@ const developerServices = [
     icon: <Webhook size={22} />,
     tag: '04',
     title: 'Webhooks',
-    copy: 'Push status, payouts and system events into your stack the moment they happen — with signed payloads you can trust.',
+    copy: 'Push status, payouts and system events into your stack the moment they happen, with signed payloads you can trust.',
     points: ['Signed deliveries', 'Retry policies', 'Event catalogs'],
   },
   {
     icon: <KeyRound size={22} />,
     tag: '05',
     title: 'Sandbox & testing',
-    copy: 'A safe environment to build and break things before going live — sample data, test keys and predictable responses.',
+    copy: 'A safe environment to build and break things before going live, with sample data, test keys and predictable responses.',
     points: ['Test credentials', 'Sample payloads', 'Staging mirrors'],
   },
   {

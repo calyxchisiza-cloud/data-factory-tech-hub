@@ -8,21 +8,28 @@ const people = [
     role: 'Founder & Lead Developer',
     photo: '/calyx-chisiza.jpg',
     photoPosition: 'center 8%',
-    copy: 'Calyx leads Data Factory Tech Hub — founding the company and building the software, systems and products that keep clients moving.',
+    copy: 'Calyx founded Data Factory Tech Hub and leads development. He builds the software, systems and products the company delivers to clients.',
   },
   {
     name: 'Taonga Alfrad Phiri',
     role: 'Full-stack Software Engineer',
     photo: '/taonga-alfrad-phiri.jpg',
     photoPosition: 'center 28%',
-    copy: 'Taonga builds across the stack — from the interfaces people use to the systems and APIs that keep the product running.',
+    copy: 'Taonga works across the full stack, from the screens people use to the systems and APIs that keep each product running.',
   },
   {
     name: 'Evelyn Nankondwa',
     role: 'Support & Customer Relations Officer',
     photo: '/evelyn-nankondwa.jpg',
     photoPosition: 'center 20%',
-    copy: 'Evelyn looks after our clients after launch — answering support requests and keeping every customer relationship running smoothly.',
+    copy: 'Evelyn looks after clients after launch. She answers support requests and keeps each customer relationship in good order.',
+  },
+  {
+    name: 'Panji Vincent Chisiza',
+    role: 'Administration Officer',
+    photo: '/panji-vincent-chisiza.jpg',
+    photoPosition: 'center 18%',
+    copy: 'Panji holds a Bachelor\'s in Business Management. He handles administration for the hub and helps keep day-to-day operations organised.',
   },
 ] as const;
 
@@ -35,7 +42,7 @@ const roles = [
   {
     icon: Code2,
     title: 'Engineering',
-    copy: 'Web, mobile and internal tools — designed, built and shipped by people who stay through handover.',
+    copy: 'Web, mobile and internal tools, designed, built and shipped by people who stay through handover.',
   },
   {
     icon: ShieldCheck,
@@ -61,7 +68,7 @@ export function TeamSection({ compact = false }: { compact?: boolean }) {
           <span className="eyebrow">The team</span>
           <h2 className="display" id="team-title">The people<br />who stay.</h2>
           <p>
-            Product, engineering, security and support work as one hub — so you are never handed
+            Product, engineering, administration, security and support work as one hub, so you are never handed
             between vendors. We design, build and stay with the systems that keep your business moving.
           </p>
           <Link className="text-link" href="/contact">

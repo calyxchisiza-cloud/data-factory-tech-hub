@@ -8,17 +8,17 @@ const pillars = [
   {
     icon: <Sparkles size={20} />,
     title: 'More than an agency',
-    copy: 'We design, build and stay — running the systems, the sound and the security behind your business.',
+    copy: 'We design, build and stay, running the systems, the sound and the security behind your business.',
   },
   {
     icon: <Globe2 size={20} />,
     title: 'Built in Africa',
-    copy: 'Shaped for African payment rails, connectivity realities and the pace of growing teams — ready for the world.',
+    copy: 'Shaped for African payment rails, connectivity realities and the pace of growing teams, and ready for the world.',
   },
   {
     icon: <Users size={20} />,
     title: 'One team, end to end',
-    copy: 'Product, engineering, security and support work as one hub so you are never handed between vendors.',
+    copy: 'Product, engineering, administration, security and support work as one hub so you are never handed between vendors.',
   },
   {
     icon: <HeartHandshake size={20} />,
@@ -29,7 +29,7 @@ const pillars = [
 
 const timeline = [
   { year: '01', title: 'Listen', copy: 'We learn how your teams work before we touch a wireframe.' },
-  { year: '02', title: 'Build', copy: 'Ship working software in clear phases — visible progress, no black boxes.' },
+  { year: '02', title: 'Build', copy: 'Ship working software in clear phases, with visible progress and no black boxes.' },
   { year: '03', title: 'Launch', copy: 'Train your people, wire payments and go live with support in the room.' },
   { year: '04', title: 'Run', copy: 'Support, fix and improve so the system keeps earning its place.' },
 ];
@@ -40,7 +40,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title={<>A technology hub<br />for African business.</>}
-        lead="Data Factory Tech Hub builds software, systems, security and sound — one partner for wherever your business goes."
+        lead="Data Factory Tech Hub builds software, systems, security and sound. One partner for wherever your business goes."
         cta={{ href: '/contact', label: 'Work with us' }}
       />
 
@@ -122,7 +122,7 @@ export default function AboutPage() {
         <div>
           <span className="eyebrow">Next chapter</span>
           <h2 className="display">Build with Data Factory.</h2>
-          <p>Whether you need a product, a platform or a partner — we are ready when you are.</p>
+          <p>Whether you need a product, a platform or a partner, we are ready when you are.</p>
         </div>
         <div className="page-cta-actions">
           <ContactLink className="btn-dark">

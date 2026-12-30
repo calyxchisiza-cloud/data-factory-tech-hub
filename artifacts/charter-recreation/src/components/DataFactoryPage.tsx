@@ -60,7 +60,7 @@ function Hero({ footer = false }: { footer?: boolean }) {
             </StaggerItem>
             <StaggerItem variants={fadeUp}>
               <div className="hero-bottom">
-                <p>Software, systems, security and sound — one hub for wherever your business goes.</p>
+                <p>Software, systems, security and sound. One hub for wherever your business goes.</p>
                 <Link className="btn-dark" href="/services">Explore Data Factory <ArrowRight size={14} /></Link>
               </div>
             </StaggerItem>
@@ -98,7 +98,7 @@ function Hero({ footer = false }: { footer?: boolean }) {
       </div>
       {!footer && (
         <Reveal className="hero-foot container" delay={0.55}>
-          <span>BUILD · RUN · SCALE</span><span>01 — 04</span>
+          <span>BUILD · RUN · SCALE</span><span>01 to 04</span>
         </Reveal>
       )}
     </section>
@@ -255,7 +255,7 @@ function Distribution() {
         </SoftFloat>
       </Reveal>
       <Stagger className="feature-points container">
-        {([['01', 'Prepare your release', 'Put the songs, credits and artwork together before release day.', <Globe2 />], ['02', 'Keep your rights', 'Your masters and splits stay yours — documented and transparent.', <ShieldCheck />], ['03', 'Stores come next', 'Sending music to stores and following streams is planned.', <BarChart3 />]] as const).map(([n, title, copy, icon]) => (
+        {([['01', 'Prepare your release', 'Put the songs, credits and artwork together before release day.', <Globe2 />], ['02', 'Keep your rights', 'Your masters and splits stay yours, documented and transparent.', <ShieldCheck />], ['03', 'Stores come next', 'Sending music to stores and following streams is planned.', <BarChart3 />]] as const).map(([n, title, copy, icon]) => (
           <StaggerItem as="article" className="point" key={title} variants={cardEnter}>
             <span className="point-icon">{icon}</span><small>{n}</small><h3>{title}</h3><p>{copy}</p>
           </StaggerItem>
@@ -270,7 +270,7 @@ const scenarios = [
     name: 'A clinic goes paperless',
     tab: 'Healthcare',
     category: 'HEALTHCARE',
-    headline: 'Records, billing and care — one system.',
+    headline: 'Records, billing and care in one system.',
     cls: 'scenario-trip',
     img: '/dfth-health-systems.jpg',
     href: '/services/clinic-systems',
@@ -280,7 +280,7 @@ const scenarios = [
     name: 'A campus connects',
     tab: 'Education',
     category: 'EDUCATION',
-    headline: 'Fees, results and parents — one portal.',
+    headline: 'Fees, results and parents in one portal.',
     cls: 'scenario-dinner',
     img: '/dfth-education-systems.jpg',
     href: '/services/school-systems',
@@ -290,7 +290,7 @@ const scenarios = [
     name: 'Payments at the till',
     tab: 'Payments',
     category: 'PAYMENTS',
-    headline: 'PayChangu, cards and payouts — built in.',
+    headline: 'PayChangu, cards and payouts, built in.',
     cls: 'scenario-daily',
     img: '/dfth-payment-integration.jpg',
     href: '/services/payment-integration',
@@ -300,7 +300,7 @@ const scenarios = [
     name: 'Your sound, worldwide',
     tab: 'Music',
     category: 'MUSIC',
-    headline: 'Songs, credits and artwork — release-ready.',
+    headline: 'Songs, credits and artwork, ready for release.',
     cls: 'scenario-market',
     img: '/dfth-music-artist.jpg',
     href: '/services/music-distribution',
@@ -310,7 +310,7 @@ const scenarios = [
     name: 'Your data, protected',
     tab: 'Security',
     category: 'SECURITY',
-    headline: 'Encryption and access — locked down by design.',
+    headline: 'Encryption and access, locked down by design.',
     cls: 'scenario-together',
     img: '/dfth-cybersecurity.jpg',
     href: '/services/security-suite',
@@ -334,7 +334,7 @@ function IndustryGallery() {
           <span className="eyebrow">Built for Africa</span>
           <h2 className="display">Built for every industry.</h2>
           <p className="scenario-lead">
-            Find the system that fits your industry — with the right tools for clinics, campuses, payments, music and security.
+            Find the system that fits your industry, with the right tools for clinics, campuses, payments, music and security.
           </p>
         </div>
         <div className="scenario-tabs" role="tablist" aria-label="Industries">
@@ -393,9 +393,9 @@ function IndustryGallery() {
 
 function ServiceStories() {
   const stories = [
-    { title: 'Your idea, built end to end.', copy: 'Web, mobile and internal tools — designed, engineered and shipped by a team that stays long after launch.', meta: 'Web · Mobile · Internal tools', value: projects.length, suffix: '', decimals: 0, sub: 'projects you can open today', img: '/dfth-tech-team.jpg', tag: 'BUILD' },
-    { title: 'Your business, finally in sync.', copy: 'Health, education or retail — one system for records, billing, staff and decisions, built around how your team actually works.', meta: 'Health · Education · Retail', value: 360, suffix: '°', decimals: 0, sub: 'one view of operations', img: '/dfth-operations-team.jpg', tag: 'RUN' },
-    { title: 'Payments, wired into your systems.', copy: 'PayChangu, cards and bank transfers, integrated into the software you already run — with reconciliation handled.', meta: 'PayChangu · Cards · Bank', value: 2, suffix: '', decimals: 0, sub: 'mobile money networks, Airtel Money and TNM Mpamba', img: '/dfth-payment-integration.jpg', tag: 'GET PAID' },
+    { title: 'Your idea, built end to end.', copy: 'Web, mobile and internal tools, designed, engineered and shipped by a team that stays long after launch.', meta: 'Web · Mobile · Internal tools', value: projects.length, suffix: '', decimals: 0, sub: 'projects you can open today', img: '/dfth-tech-team.jpg', tag: 'BUILD' },
+    { title: 'Your business, finally in sync.', copy: 'Health, education or retail: one system for records, billing, staff and decisions, built around how your team actually works.', meta: 'Health · Education · Retail', value: 360, suffix: '°', decimals: 0, sub: 'one view of operations', img: '/dfth-operations-team.jpg', tag: 'RUN' },
+    { title: 'Payments, wired into your systems.', copy: 'PayChangu, cards and bank transfers, integrated into the software you already run, with reconciliation handled.', meta: 'PayChangu · Cards · Bank', value: 2, suffix: '', decimals: 0, sub: 'mobile money networks, Airtel Money and TNM Mpamba', img: '/dfth-payment-integration.jpg', tag: 'GET PAID' },
   ];
   return (
     <section className="stories-wrap container" id="business">
@@ -408,7 +408,7 @@ function ServiceStories() {
             <Link className="text-link" href="/services">Discover more <ArrowRight size={15} /></Link>
           </Reveal>
           <Reveal variants={scaleIn} className="story-image" delay={0.12}>
-            <img src={story.img} alt={`Data Factory Tech Hub — ${story.tag.toLowerCase()} services`} />
+            <img src={story.img} alt={`Data Factory Tech Hub ${story.tag.toLowerCase()} services`} />
             <div className="story-image-shade" />
             <span className="story-meta">{story.meta}</span>
             <div className="story-stat">
@@ -438,7 +438,7 @@ function DarkShowcase() {
         <Reveal variants={slideInLeft} className="vault-copy">
           <span className="eyebrow">Your operations, organized</span>
           <h3 className="display">Every system.<br />One place.</h3>
-          <p>Finance, patients, students, stock — bring every part of your operation into one system your team actually enjoys using.</p>
+          <p>Finance, patients, students and stock, brought into one system your team actually enjoys using.</p>
           <Link href="/projects" className="dark-link">See our projects <ArrowRight size={14} /></Link>
           <AliveTilt max={5} className="vault-mini-alive">
             <div className="vault-mini">
@@ -519,7 +519,7 @@ function Footer() {
             <Link href="/" className="brand" aria-label="Data Factory Tech Hub home">
               <BrandLogo className="brand-logo-footer" />
             </Link>
-            <p>A technology hub for African business — software, systems, security and sound.</p>
+            <p>A technology hub for African business. Software, systems, security and sound.</p>
             <div className="socials" aria-label="Social media">
               <a href="https://instagram.com/data_factory_tech_hub" target="_blank" rel="noreferrer noopener" aria-label="Instagram">ig</a>
               <a href="mailto:calyxchisiza@gmail.com" aria-label="Email">em</a>

@@ -63,7 +63,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title={<>Talk to us.<br />We are ready.</>}
-        lead="Share the problem, the project, or the idea — WhatsApp, email, Instagram, or the form below."
+        lead="Share the problem, the project, or the idea on WhatsApp, email, Instagram, or the form below."
       />
 
       <section className="page-section container contact-layout">

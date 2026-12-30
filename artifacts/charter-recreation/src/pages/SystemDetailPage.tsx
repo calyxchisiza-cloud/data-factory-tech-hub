@@ -56,7 +56,7 @@ export default function SystemDetailPage() {
         <Reveal variants={scaleIn} className="product-detail-media">
           <motion.img
             src={system.img}
-            alt={`${system.title} — Data Factory Tech Hub`}
+            alt={`${system.title}, Data Factory Tech Hub`}
             whileHover={{ scale: 1.015 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           />
@@ -114,7 +114,7 @@ export default function SystemDetailPage() {
         <div>
           <span className="eyebrow">Next step</span>
           <h2 className="display">Ready to put {system.title.toLowerCase()} to work?</h2>
-          <p>Tell us how your team operates — we will map rollout, integrations and support.</p>
+          <p>Tell us how your team operates. We will map rollout, integrations and support.</p>
         </div>
         <ContactLink className="btn-dark">
           Get started <ArrowRight size={14} />

@@ -11,14 +11,14 @@ const services = [
     icon: <Code2 size={22} />,
     tag: '01',
     title: 'Software development',
-    copy: 'Web, mobile and internal tools — designed, engineered and shipped by a team that stays long after launch.',
+    copy: 'Web, mobile and internal tools, designed, engineered and shipped by a team that stays long after launch.',
     points: ['Product discovery & UX', 'Web & mobile apps', 'APIs and integrations'],
   },
   {
     icon: <Wallet size={22} />,
     tag: '02',
     title: 'Business systems',
-    copy: 'Health, education or retail — one system for records, billing, staff and decisions, built around how your team works.',
+    copy: 'Health, education or retail: one system for records, billing, staff and decisions, built around how your team works.',
     points: ['Clinic & hospital systems', 'School management portals', 'Operations dashboards'],
   },
   {
@@ -32,14 +32,14 @@ const services = [
     icon: <Network size={22} />,
     tag: '04',
     title: 'Networking & IT',
-    copy: 'Reliable infrastructure for teams that cannot afford downtime — setup, support and continuous improvement.',
+    copy: 'Reliable infrastructure for teams that cannot afford downtime, with setup, support and continuous improvement.',
     points: ['Network design', 'Device & identity management', 'Ongoing IT support'],
   },
   {
     icon: <Globe2 size={22} />,
     tag: '05',
     title: 'Payment integration',
-    copy: 'PayChangu, cards and bank transfers, wired into the software you already run — with reconciliation handled.',
+    copy: 'PayChangu, cards and bank transfers, wired into the software you already run, with reconciliation handled.',
     points: ['PayChangu payments', 'Card rails', 'Automated reconciliation'],
   },
   {
@@ -57,7 +57,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title={<>Technology that<br />keeps you moving.</>}
-        lead="Software, systems, security and infrastructure — one partner for the work that powers your business."
+        lead="Software, systems, security and infrastructure. One partner for the work that powers your business."
         cta={{ href: '/contact', label: 'Talk to us' }}
       />
 

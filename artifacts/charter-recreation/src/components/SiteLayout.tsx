@@ -106,7 +106,7 @@ const projectNavItems: NavLinkItem[] = projects.map((project) => ({
 }));
 
 const industryNavItems: NavLinkItem[] = [
-  { title: 'Healthcare', desc: 'Clinics and hospitals — records in one system.', href: '/services/clinic-systems', icon: HeartPulse },
+  { title: 'Healthcare', desc: 'Clinics and hospitals, with records in one system.', href: '/services/clinic-systems', icon: HeartPulse },
   { title: 'Education', desc: 'Fees, results and campus portals.', href: '/services/school-systems', icon: GraduationCap },
   { title: 'Payments & retail', desc: 'PayChangu and till systems, built in.', href: '/services/payment-integration', icon: CreditCard },
   { title: 'Music & media', desc: 'Songs, credits and artwork, ready for release.', href: '/services/music-distribution', icon: Music },
@@ -284,7 +284,7 @@ export function SiteHeader() {
               <div className="nav-dropdown-head">
                 <div>
                   <span className="eyebrow">{active.label}</span>
-                  <p>Choose what you need — or browse the full {active.label.toLowerCase()} page.</p>
+                  <p>Choose what you need, or browse the full {active.label.toLowerCase()} page.</p>
                 </div>
                 <Link className="nav-dropdown-all" href={active.href} onClick={closeAll}>
                   View all {active.label.toLowerCase()} <ArrowRight size={14} />
@@ -407,7 +407,7 @@ export function TalkToUs({ id = 'get-started' }: { id?: string }) {
           <span className="eyebrow">Talk to us</span>
           <h2 className="display">Ready when<br />you are.</h2>
           <p>
-            Share the problem, the project, or the idea. Reach us on WhatsApp, email, or Instagram —
+            Share the problem, the project, or the idea. Reach us on WhatsApp, email, or Instagram,
             or open the contact page to send a full brief.
           </p>
           <ContactLink className="btn-dark talk-to-us-cta">
@@ -497,7 +497,7 @@ export function SiteFooter({ showContact = true }: { showContact?: boolean }) {
             <Link href="/" className="brand" aria-label="Data Factory Tech Hub home">
               <BrandLogo className="brand-logo-footer" />
             </Link>
-            <p>A technology hub for African business — software, systems, security and sound.</p>
+            <p>A technology hub for African business. Software, systems, security and sound.</p>
             <div className="socials" aria-label="Social media">
               <a href="https://instagram.com/data_factory_tech_hub" target="_blank" rel="noreferrer noopener" aria-label="Instagram">ig</a>
               <a href="mailto:calyxchisiza@gmail.com" aria-label="Email">em</a>

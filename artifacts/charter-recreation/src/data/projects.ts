@@ -21,7 +21,7 @@ export const projects: Project[] = [
     name: 'ShopFactorium',
     tag: 'SHOPS',
     status: 'In testing',
-    copy: 'Runs a whole shop from a phone or computer — sales, stock, credit, expenses and staff.',
+    copy: 'Runs a whole shop from a phone or computer, including sales, stock, credit, expenses and staff.',
     features: ['Keeps selling without internet', 'Stock and customer credit', 'A separate PIN for each person'],
     img: '/projects/shopfactorium.webp',
     url: 'https://shopfactorium.vercel.app',

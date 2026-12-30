@@ -23,7 +23,7 @@ export const systems: System[] = [
       'Prepare singles, EPs and albums in one place, with the credits, splits and artwork checked before release day. Delivery to music stores is planned and is not available yet.',
     highlights: [
       { title: 'One release flow', copy: 'Singles, EPs and albums follow the same clear steps.' },
-      { title: 'Rights you keep', copy: 'Masters, splits and contracts stay documented and transparent — always yours.' },
+      { title: 'Rights you keep', copy: 'Masters, splits and contracts stay documented and transparent. They remain yours.' },
       { title: 'Ready before the day', copy: 'See what is still missing while there is time to fix it.' },
     ],
     outcomes: ['Fewer mistakes in release details', 'Clear credits and splits', 'Less admin for artists and managers'],
@@ -38,7 +38,7 @@ export const systems: System[] = [
     overview:
       'Wire PayChangu, cards and bank transfers into your clinic, school, shop or custom software. Settlements reconcile themselves so finance teams stop chasing mismatches.',
     highlights: [
-      { title: 'Local rails first', copy: 'Built around African payment realities — PayChangu, cards and bank payouts.' },
+      { title: 'Local rails first', copy: 'Built around African payment realities, including PayChangu, cards and bank payouts.' },
       { title: 'Inside your stack', copy: 'Connect payments to the systems you already run instead of bolting on another silo.' },
       { title: 'Books that match', copy: 'Automated reconciliation keeps till, online and payout activity aligned.' },
     ],
@@ -48,14 +48,14 @@ export const systems: System[] = [
     slug: 'clinic-systems',
     tag: 'HEALTH',
     title: 'Clinic systems',
-    copy: 'Records, billing and appointments in one place — built for clinics that need clarity, not complexity.',
+    copy: 'Records, billing and appointments in one place, built for clinics that need clarity rather than complexity.',
     features: ['Patient records', 'Billing & claims', 'Multi-site rollout'],
     img: '/dfth-health-systems.jpg',
     overview:
-      'Replace paper and scattered tools with one clinic system for visits, records, billing and multi-site operations — designed for teams who need speed on the floor.',
+      'Replace paper and scattered tools with one clinic system for visits, records, billing and multi-site operations, designed for teams who need speed on the floor.',
     highlights: [
       { title: 'Patient flow', copy: 'Check-in, history and visits stay connected so staff spend less time hunting files.' },
-      { title: 'Billing included', copy: 'Charges, receipts and claims sit next to care activity — not in a separate spreadsheet.' },
+      { title: 'Billing included', copy: 'Charges, receipts and claims sit next to care activity, not in a separate spreadsheet.' },
       { title: 'Ready to expand', copy: 'Roll the same system across branches with shared standards and local control.' },
     ],
     outcomes: ['Less paperwork at the desk', 'Clearer patient history', 'One view across clinic sites'],
@@ -86,7 +86,7 @@ export const systems: System[] = [
     overview:
       'Protect accounts, devices and data with access control, checks and recovery built for teams that cannot treat security as an afterthought.',
     highlights: [
-      { title: 'Access with intent', copy: 'Roles, 2FA and device controls decide who gets in — and what they can touch.' },
+      { title: 'Access with intent', copy: 'Roles, 2FA and device controls decide who gets in, and what they can touch.' },
       { title: 'Regular checks', copy: 'We look for weak passwords, old accounts and missing updates, then help you fix them.' },
       { title: 'Recoverable by design', copy: 'Backups and recovery paths keep operations moving when something goes wrong.' },
     ],
@@ -96,11 +96,11 @@ export const systems: System[] = [
     slug: 'operations-hub',
     tag: 'OPERATIONS',
     title: 'Operations hub',
-    copy: 'Finance, staff, stock and decisions — one system your team actually enjoys using.',
+    copy: 'Finance, staff, stock and decisions in one system your team actually enjoys using.',
     features: ['Live dashboards', 'Team workflows', 'Reporting that matters'],
     img: '/dfth-operations-team.jpg',
     overview:
-      'Bring finance, people, inventory and delivery into one operations hub so leadership sees the business as it actually runs — not as a pile of exports.',
+      'Bring finance, people, inventory and delivery into one operations hub so leadership sees the business as it actually runs, not as a pile of exports.',
     highlights: [
       { title: 'Live picture', copy: 'Dashboards pull the signals that matter across teams without weekly spreadsheet merges.' },
       { title: 'Work that flows', copy: 'Assign, track and close work with workflows shaped around how your teams operate.' },
