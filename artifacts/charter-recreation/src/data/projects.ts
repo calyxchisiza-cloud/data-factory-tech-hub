@@ -85,6 +85,23 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'gablehand',
+    name: 'Gablehand',
+    tag: 'RENT',
+    status: 'In testing',
+    copy: 'Shows landlords and agents every home, who has paid, who owes, and what needs repair.',
+    features: ['Rent, part payments and receipts', 'A private page for each tenant', 'Monthly statements for landlords'],
+    img: '/projects/gablehand.webp',
+    url: 'https://gablehand.vercel.app',
+    overview:
+      'Gablehand keeps the records of a rented property from the day someone moves in to the day they leave. The dashboard shows each building, and a window lights up when the rent is paid. An office can open its own account and keep permanent records. It is still being tested, and a lawyer has not yet checked the agreement and letters it prepares.',
+    highlights: [
+      { title: 'See who has paid', copy: 'Rent is added on rent day. A part payment leaves the rest owing, with the number of days it is late.' },
+      { title: 'Tenants see their own record', copy: 'What they owe, every receipt and every repair, in one private link. They can report a repair from there.' },
+      { title: 'Works offline', copy: 'Record a payment without internet. It is sent when the connection returns.' },
+    ],
+  },
+  {
     slug: 'shelfscript',
     name: 'Shelfscript',
     tag: 'PHARMACIES',
