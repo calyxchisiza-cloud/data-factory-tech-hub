@@ -122,13 +122,13 @@ export const projects: Project[] = [
     slug: 'wardtally',
     name: 'Wardtally',
     tag: 'CLINICS',
-    status: 'Preview',
+    status: 'In testing',
     copy: 'Gives every room of a private clinic the same patient record, from the front desk to the pharmacy.',
     features: ['Patients, notes and test results', 'Pharmacy stock and expiry dates', 'Bills, payments and scheme claims'],
     img: '/projects/wardtally.webp',
     url: 'https://wardtally.vercel.app',
     overview:
-      'Wardtally follows a patient through the clinic, so details are typed once and nobody carries slips between rooms. It is a preview today, shown with an invented hospital, and is not yet for real patients. Next comes a small computer that keeps the records inside the clinic.',
+      'Wardtally follows a patient through the clinic, so details are typed once and nobody carries slips between rooms. It is a test version today: accounts and online records work, but it is for made-up patients only until a clinician has checked it. Next comes a small computer that keeps the records inside the clinic.',
     highlights: [
       { title: 'Allergies come first', copy: 'A medicine that matches a recorded allergy is stopped until the clinician writes a reason.' },
       { title: 'Everyone sees their part', copy: 'The cashier sees the bill, not the notes. Each time a clinical record is opened, it is written down.' },
