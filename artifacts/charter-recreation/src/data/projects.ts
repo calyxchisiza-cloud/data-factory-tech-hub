@@ -68,6 +68,23 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'latchbook',
+    name: 'Latchbook',
+    tag: 'LODGES',
+    status: 'In testing',
+    copy: 'Keeps a lodge’s rooms, bookings, bills and payments in one book that cannot book a room twice.',
+    features: ['Every room and night on one board', 'A booking page with free nights', 'Bills, receipts and cash up'],
+    img: '/projects/latchbook.webp',
+    url: 'https://latchbook.vercel.app',
+    overview:
+      'Latchbook replaces the booking book and the key board behind reception. It shows which rooms are free, who is arriving, what needs cleaning and who still has to pay. A lodge can open its own account and keep permanent records. It is still being tested, and its bills are not MRA tax invoices.',
+    highlights: [
+      { title: 'One room, one guest', copy: 'If two people book the same room at the same moment, only one booking is kept and the other person is told.' },
+      { title: 'Guests ask from their phone', copy: 'The lodge gets its own page with photos, prices and free nights. Nothing is booked until the lodge says yes.' },
+      { title: 'Works offline', copy: 'Check guests in and take payments without internet. Everything is sent when it returns.' },
+    ],
+  },
+  {
     slug: 'wardtally',
     name: 'Wardtally',
     tag: 'CLINICS',
