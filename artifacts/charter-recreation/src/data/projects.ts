@@ -85,6 +85,23 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'shelfscript',
+    name: 'Shelfscript',
+    tag: 'PHARMACIES',
+    status: 'In testing',
+    copy: 'Keeps a pharmacy’s stock, prescriptions, sales and register in one place, down to the batch.',
+    features: ['Every box by batch and expiry date', 'Prescriptions checked by a pharmacist', 'Labels, receipts and medical aid claims'],
+    img: '/projects/shelfscript.webp',
+    url: 'https://shelfscript.vercel.app',
+    overview:
+      'Shelfscript follows each medicine from the supplier to the patient. It shows what is about to expire, what to order, and which prescriptions wait for the pharmacist. A pharmacy can open its own account and keep permanent records. It is still being tested, a practising pharmacist has not checked it yet, and it does not replace the paper register.',
+    highlights: [
+      { title: 'The oldest box goes first', copy: 'Batches are sold in the order they expire. An expired batch, or one on hold, cannot be sold.' },
+      { title: 'The pharmacist decides', copy: 'Prescription medicines wait until a registered pharmacist has checked them. The system gives no medical advice.' },
+      { title: 'Works offline', copy: 'Sell and receive stock without internet. Everything is sent when it returns.' },
+    ],
+  },
+  {
     slug: 'wardtally',
     name: 'Wardtally',
     tag: 'CLINICS',
