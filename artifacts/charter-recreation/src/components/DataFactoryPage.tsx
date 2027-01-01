@@ -6,8 +6,9 @@ import {
   LockKeyhole, MoreHorizontal, Music, ShieldCheck, Smartphone,
   Sparkles, UserRound, Users, Wallet,
 } from 'lucide-react';
-import { BrandLogo, SiteHeader, TalkToUs, projectFooterLinks } from '@/components/SiteLayout';
+import { BrandLogo, SiteHeader, TalkToUs, projectFooterLinks, serviceFooterLinks } from '@/components/SiteLayout';
 import { projects } from '@/data/projects';
+import { servicePath, services } from '@/data/services';
 import { TeamSection } from '@/components/TeamSection';
 import {
   AliveTilt, CountUp, PageTransition, ProgressFill, Reveal, SoftFloat, Stagger,
@@ -60,7 +61,7 @@ function Hero({ footer = false }: { footer?: boolean }) {
             </StaggerItem>
             <StaggerItem variants={fadeUp}>
               <div className="hero-bottom">
-                <p>Software, systems, security and sound. One partner for wherever your business goes.</p>
+                <p>Software, websites, systems, networks, security and training. One partner for wherever your business goes.</p>
                 <Link className="btn-dark" href="/services">Explore Data Factory <ArrowRight size={14} /></Link>
               </div>
             </StaggerItem>
@@ -196,6 +197,28 @@ function HubIntro() {
           <span><b>You&rsquo;re all set</b><small>Your systems are live</small></span>
         </motion.div>
       </Reveal>
+    </section>
+  );
+}
+
+function WhatWeDo() {
+  return (
+    <section className="section-pad container what-we-do" aria-labelledby="what-we-do-title">
+      <Reveal className="page-section-head">
+        <span className="eyebrow">Services</span>
+        <h2 className="display" id="what-we-do-title">What we do.</h2>
+      </Reveal>
+      <Stagger className="svc-tiles" amount={0.12} fast>
+        {services.map((service) => (
+          <motion.div key={service.slug} variants={fadeUp}>
+            <Link href={servicePath(service.slug)}>
+              <service.icon size={22} aria-hidden="true" />
+              <strong>{service.title}</strong>
+              <small>{service.items.slice(0, 3).map((item) => item.name).join(', ')}</small>
+            </Link>
+          </motion.div>
+        ))}
+      </Stagger>
     </section>
   );
 }
@@ -432,7 +455,7 @@ function DarkShowcase() {
       <Reveal className="dark-top container">
         <span className="eyebrow">More than an agency</span>
         <h2 className="display">And that is not all.</h2>
-        <p>Software is only the start. We run the systems, the sound and the security behind your business.</p>
+        <p>Software is only the start. We run the systems, the networks and the security behind your business.</p>
       </Reveal>
       <div className="dark-product container">
         <Reveal variants={slideInLeft} className="vault-copy">
@@ -504,7 +527,7 @@ function DarkShowcase() {
 
 function Footer() {
   const columns = [
-    { title: 'Services', links: [['Software development', '/services'], ['Business systems', '/services'], ['Cybersecurity', '/services'], ['Networking & IT', '/services']] },
+    { title: 'Services', links: serviceFooterLinks },
     { title: 'Projects', links: projectFooterLinks },
     { title: 'Company', links: [['Our story', '/about'], ['Team', '/about#team'], ['Industries', '/industries'], ['Careers', '/about'], ['Contact', '/contact']] },
     { title: 'Quick jobs', links: [['Websites', '/quick-jobs'], ['WhatsApp', '/quick-jobs'], ['Networks and WiFi', '/quick-jobs'], ['Staff training', '/quick-jobs']] },
@@ -519,7 +542,7 @@ function Footer() {
             <Link href="/" className="brand" aria-label="Data Factory Tech home">
               <BrandLogo className="brand-logo-footer" />
             </Link>
-            <p>Technology for African business. Software, systems, security and sound.</p>
+            <p>Technology solutions for business in Malawi: software, websites, systems, networks, security and training.</p>
             <div className="socials" aria-label="Social media">
               <a href="https://instagram.com/data_factory_tech_hub" target="_blank" rel="noreferrer noopener" aria-label="Instagram">ig</a>
               <a href="mailto:calyxchisiza@gmail.com" aria-label="Email">em</a>
@@ -551,6 +574,7 @@ export default function DataFactoryPage() {
         <SiteHeader />
         <Hero />
         <HubIntro />
+        <WhatWeDo />
         <Logos />
         <Distribution />
         <IndustryGallery />

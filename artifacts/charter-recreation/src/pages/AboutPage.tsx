@@ -8,7 +8,7 @@ const pillars = [
   {
     icon: <Sparkles size={20} />,
     title: 'More than an agency',
-    copy: 'We design, build and stay, running the systems, the sound and the security behind your business.',
+    copy: 'We design, build and stay, running the systems, the networks and the security behind your business.',
   },
   {
     icon: <Globe2 size={20} />,
@@ -40,7 +40,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title={<>A technology hub<br />for African business.</>}
-        lead="Data Factory Tech builds software, systems, security and sound. One partner for wherever your business goes."
+        lead="Data Factory Tech is a technology solutions business. Software, websites, systems, networks, security and training, from one partner."
         cta={{ href: '/contact', label: 'Work with us' }}
       />
 

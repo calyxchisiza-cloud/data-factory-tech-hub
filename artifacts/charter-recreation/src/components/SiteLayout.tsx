@@ -7,26 +7,22 @@ import {
   Boxes,
   Braces,
   ChevronDown,
-  Code2,
   CreditCard,
-  Globe2,
   GraduationCap,
   HeartPulse,
   Instagram,
   House,
   KeyRound,
   Pill,
-  LockKeyhole,
   Mail,
   Menu,
   MessageCircle,
   Music,
-  Network,
   ReceiptText,
   ShieldCheck,
   Store,
   Terminal,
-  Wallet,
+  Timer,
   Webhook,
   X,
   type LucideIcon,
@@ -35,6 +31,7 @@ import {
   ListChecks,
 } from 'lucide-react';
 import { projectPath, projects, type Project } from '@/data/projects';
+import { servicePath, services } from '@/data/services';
 import {
   AnimatePresence,
   MotionCard,
@@ -93,13 +90,9 @@ type NavMenu = {
 };
 
 const serviceNavItems: NavLinkItem[] = [
-  { title: 'Quick jobs', desc: 'Websites, WhatsApp, networks and staff training.', href: '/quick-jobs', icon: Globe2 },
-  { title: 'Software development', desc: 'Web, mobile and internal tools, end to end.', href: '/services', icon: Code2 },
-  { title: 'Business systems', desc: 'Health, education and retail operations.', href: '/services', icon: Wallet },
-  { title: 'Cybersecurity', desc: 'Access control, backups and safer accounts.', href: '/services', icon: ShieldCheck },
-  { title: 'Networking & IT', desc: 'Reliable infrastructure and ongoing support.', href: '/services', icon: Network },
+  ...services.map((service) => ({ title: service.short, desc: service.copy, href: servicePath(service.slug), icon: service.icon })),
   { title: 'Payment integration', desc: 'PayChangu, cards and bank transfers.', href: '/services/payment-integration', icon: CreditCard },
-  { title: 'Managed operations', desc: 'Run, monitor and improve after launch.', href: '/services', icon: LockKeyhole },
+  { title: 'Quick jobs', desc: 'Websites, WhatsApp, networks and staff training, with the time each takes.', href: '/quick-jobs', icon: Timer },
 ];
 
 const projectIcons: Record<string, LucideIcon> = { shopfactorium: Store, formtally: GraduationCap, duewright: ReceiptText, latchbook: KeyRound, shelfscript: Pill, gablehand: House, wardtally: HeartPulse, figurewell: ScanText, folioask: BookOpenText, proofmarker: ListChecks, 'find-mabuku': BookOpen, sauti: Music };
@@ -457,16 +450,13 @@ export function ProjectStatus({ status }: { status: Project['status'] }) {
   return <span className={`project-status${status === 'Live' ? ' is-live' : ''}`}>{status}</span>;
 }
 
+export const serviceFooterLinks = services.map((service) => [service.short, servicePath(service.slug)] as const);
+
 export function SiteFooter({ showContact = true }: { showContact?: boolean }) {
   const columns = [
     {
       title: 'Services',
-      links: [
-        ['Software development', '/services'],
-        ['Business systems', '/services'],
-        ['Cybersecurity', '/services'],
-        ['Networking & IT', '/services'],
-      ],
+      links: serviceFooterLinks,
     },
     {
       title: 'Projects',
@@ -502,7 +492,7 @@ export function SiteFooter({ showContact = true }: { showContact?: boolean }) {
             <Link href="/" className="brand" aria-label="Data Factory Tech home">
               <BrandLogo className="brand-logo-footer" />
             </Link>
-            <p>Technology for African business. Software, systems, security and sound.</p>
+            <p>Technology solutions for business in Malawi: software, websites, systems, networks, security and training.</p>
             <div className="socials" aria-label="Social media">
               <a href="https://instagram.com/data_factory_tech_hub" target="_blank" rel="noreferrer noopener" aria-label="Instagram">ig</a>
               <a href="mailto:calyxchisiza@gmail.com" aria-label="Email">em</a>
