@@ -153,6 +153,40 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'folioask',
+    name: 'Folioask',
+    tag: 'AI DOCUMENTS',
+    status: 'Live',
+    copy: 'Answers questions about Malawian law in everyday words, and shows the exact page of the Act the answer is on.',
+    features: ['Seven Acts, or your own PDF', 'Marks the sentence on the printed page', 'Says "I don’t know" instead of guessing'],
+    img: '/projects/folioask.webp',
+    url: 'https://folioask.vercel.app',
+    overview:
+      'Folioask never writes an answer. It finds the sentence already printed in the Act and shows the page. In a test on 74 new questions, 56 had an answer in the Acts and it found the right sentence and page for 46. It gave a wrong sentence for 8, so the page should always be read. The other 18 were not covered by these Acts, and it said "I don’t know" to all of them. It is not legal advice.',
+    highlights: [
+      { title: 'The page is the proof', copy: 'Every answer opens the page of the Act with the sentence marked, so anyone can check it.' },
+      { title: 'Ask in your own words', copy: 'Ask about your "boss" and it also looks for "employer", the word the law uses.' },
+      { title: 'Questions stay with us', copy: 'The models run on our own server. No outside AI company sees a question or a document.' },
+    ],
+  },
+  {
+    slug: 'proofmarker',
+    name: 'Proofmarker',
+    tag: 'AI TESTING',
+    status: 'Live',
+    copy: 'Tests an AI system before people rely on it: marks its answers, compares versions, and says if it is ready.',
+    features: ['Right, wrong and no answer counted apart', 'Shows what each change made better or worse', 'Works for any AI system'],
+    img: '/projects/proofmarker.webp',
+    url: 'https://proofmarker.vercel.app',
+    overview:
+      'Give Proofmarker the questions and the right answers, then paste what your system said. It marks every answer with fixed rules, so the same answer always gets the same mark. We use it on our own work: every test question for Figurewell and Folioask is there, including the ones they got wrong.',
+    highlights: [
+      { title: 'A wrong answer is worse than none', copy: 'They are counted apart, and so are mistakes that came with no warning.' },
+      { title: 'Could it be luck?', copy: 'It says how sure a result is, and whether a small gain could have happened by chance.' },
+      { title: 'Checks a release by itself', copy: 'A program can send its answers and get ready or not ready back.' },
+    ],
+  },
+  {
     slug: 'find-mabuku',
     name: 'Find Mabuku',
     tag: 'EDUCATION',
