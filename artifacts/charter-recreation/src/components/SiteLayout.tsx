@@ -129,10 +129,10 @@ export function BrandLogo({ className = '' }: { className?: string }) {
   return (
     <img
       className={`brand-logo ${className}`.trim()}
-      src="/dfth-logo.png"
-      alt="data factory TECH HUB"
+      src="/logo.svg"
+      alt="Data Factory Tech"
       width={190}
-      height={55}
+      height={50}
       decoding="async"
     />
   );
@@ -206,7 +206,7 @@ export function SiteHeader() {
       onMouseLeave={scheduleClose}
     >
       <div className="header-inner container" onMouseEnter={clearCloseTimer}>
-        <Link href="/" className="brand" aria-label="Data Factory Tech Hub home" onClick={closeAll}>
+        <Link href="/" className="brand" aria-label="Data Factory Tech home" onClick={closeAll}>
           <BrandLogo />
         </Link>
 
@@ -499,10 +499,10 @@ export function SiteFooter({ showContact = true }: { showContact?: boolean }) {
       <footer className="footer footer-compact">
         <div className="footer-main container">
           <div className="footer-about">
-            <Link href="/" className="brand" aria-label="Data Factory Tech Hub home">
+            <Link href="/" className="brand" aria-label="Data Factory Tech home">
               <BrandLogo className="brand-logo-footer" />
             </Link>
-            <p>A technology hub for African business. Software, systems, security and sound.</p>
+            <p>Technology for African business. Software, systems, security and sound.</p>
             <div className="socials" aria-label="Social media">
               <a href="https://instagram.com/data_factory_tech_hub" target="_blank" rel="noreferrer noopener" aria-label="Instagram">ig</a>
               <a href="mailto:calyxchisiza@gmail.com" aria-label="Email">em</a>
@@ -519,7 +519,7 @@ export function SiteFooter({ showContact = true }: { showContact?: boolean }) {
           ))}
         </div>
         <div className="footer-legal container">
-          <span>© 2026 Data Factory Tech Hub. All rights reserved.</span>
+          <span>© 2027 Data Factory Tech, Lilongwe, Malawi. Registration number BRN-BQSJMBNJ.</span>
           <span>Built in Africa. Ready for the world.</span>
           <Link href="/">Back to top ↑</Link>
         </div>

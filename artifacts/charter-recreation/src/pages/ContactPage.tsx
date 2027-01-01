@@ -35,7 +35,7 @@ const EMAIL = 'calyxchisiza@gmail.com';
 /** Works for people with no email app: Gmail in the browser, already filled in. */
 const gmail = (draft: Draft) => `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(write(draft))}`;
 
-const write = ({ name, subject, message }: Draft) => `Hello Data Factory Tech Hub, my name is ${name}.\n\nAbout: ${subject}\n\n${message}`;
+const write = ({ name, subject, message }: Draft) => `Hello Data Factory Tech, my name is ${name}.\n\nAbout: ${subject}\n\n${message}`;
 
 export default function ContactPage() {
   const about = new URLSearchParams(useSearch()).get('about') ?? '';

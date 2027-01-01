@@ -115,7 +115,7 @@ button { cursor: pointer; }
 }
 @media (max-width: 760px) { .container { width: calc(100% - 36px); } .section-pad { padding-block: 74px; } }
 
-/* Data Factory Tech Hub — quiet editorial technology */
+/* Data Factory Tech — quiet editorial technology */
 .site-header { height: 76px; background: rgba(255,255,255,.55); position: sticky; top: 0; z-index: 60; backdrop-filter: blur(18px) saturate(1.35); -webkit-backdrop-filter: blur(18px) saturate(1.35); border-bottom: 1px solid rgba(255,255,255,.35); transition: border-color .28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .28s cubic-bezier(0.22, 1, 0.36, 1), background .28s cubic-bezier(0.22, 1, 0.36, 1); }
 .site-header.has-dropdown, .site-header.is-mobile-open { background: rgba(255,255,255,.92); border-bottom-color: rgba(236,238,237,.95); box-shadow: 0 18px 50px rgba(17,19,22,.08); }
 .header-inner { height: 76px; display:flex; align-items:center; justify-content:space-between; position: relative; z-index: 2; }

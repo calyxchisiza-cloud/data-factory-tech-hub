@@ -60,7 +60,7 @@ function Hero({ footer = false }: { footer?: boolean }) {
             </StaggerItem>
             <StaggerItem variants={fadeUp}>
               <div className="hero-bottom">
-                <p>Software, systems, security and sound. One hub for wherever your business goes.</p>
+                <p>Software, systems, security and sound. One partner for wherever your business goes.</p>
                 <Link className="btn-dark" href="/services">Explore Data Factory <ArrowRight size={14} /></Link>
               </div>
             </StaggerItem>
@@ -78,7 +78,7 @@ function Hero({ footer = false }: { footer?: boolean }) {
                 <div className="hero-card">
                   <div className="hero-card-top"><Mark dark /><span>Data Factory</span></div>
                   <span className="card-chip" />
-                  <div className="hero-card-bottom"><span>DFTH</span><small>•••• 2048</small></div>
+                  <div className="hero-card-bottom"><span>DFT</span><small>•••• 2048</small></div>
                 </div>
               </AliveTilt>
             </SoftFloat>
@@ -177,7 +177,7 @@ function HubIntro() {
     <section className="intro section-pad container" id="wallet">
       <Reveal variants={slideInLeft} className="intro-copy">
         <span className="eyebrow">Technology, delivered</span>
-        <h2 className="display">One hub for<br />everything.</h2>
+        <h2 className="display">One place for<br />everything.</h2>
         <p className="intro-statement">The one technology partner your business will ever need.</p>
         <p className="body-copy">From the software your team uses every day to the payments behind it, we design, build and run the systems that keep your business moving.</p>
         <Link className="text-link" href="/services">Explore our services <ArrowRight size={15} /></Link>
@@ -408,7 +408,7 @@ function ServiceStories() {
             <Link className="text-link" href="/services">Discover more <ArrowRight size={15} /></Link>
           </Reveal>
           <Reveal variants={scaleIn} className="story-image" delay={0.12}>
-            <img src={story.img} alt={`Data Factory Tech Hub ${story.tag.toLowerCase()} services`} />
+            <img src={story.img} alt={`Data Factory Tech ${story.tag.toLowerCase()} services`} />
             <div className="story-image-shade" />
             <span className="story-meta">{story.meta}</span>
             <div className="story-stat">
@@ -496,7 +496,7 @@ function DarkShowcase() {
       </div>
       <Reveal className="dark-endnote container">
         <span>YOUR DATA. YOUR RULES.</span>
-        <span>Data Factory Tech Hub · Built in Africa</span>
+        <span>Data Factory Tech · Built in Africa</span>
       </Reveal>
     </section>
   );
@@ -516,10 +516,10 @@ function Footer() {
         <Hero footer />
         <div className="footer-main container">
           <div className="footer-about">
-            <Link href="/" className="brand" aria-label="Data Factory Tech Hub home">
+            <Link href="/" className="brand" aria-label="Data Factory Tech home">
               <BrandLogo className="brand-logo-footer" />
             </Link>
-            <p>A technology hub for African business. Software, systems, security and sound.</p>
+            <p>Technology for African business. Software, systems, security and sound.</p>
             <div className="socials" aria-label="Social media">
               <a href="https://instagram.com/data_factory_tech_hub" target="_blank" rel="noreferrer noopener" aria-label="Instagram">ig</a>
               <a href="mailto:calyxchisiza@gmail.com" aria-label="Email">em</a>
@@ -534,7 +534,7 @@ function Footer() {
           ))}
         </div>
         <div className="footer-legal container">
-          <span>© 2026 Data Factory Tech Hub. All rights reserved.</span>
+          <span>© 2027 Data Factory Tech, Lilongwe, Malawi. Registration number BRN-BQSJMBNJ.</span>
           <span>Built in Africa. Ready for the world.</span>
           <a href="#top">Back to top ↑</a>
         </div>

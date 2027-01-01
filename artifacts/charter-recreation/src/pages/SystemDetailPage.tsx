@@ -56,7 +56,7 @@ export default function SystemDetailPage() {
         <Reveal variants={scaleIn} className="product-detail-media">
           <motion.img
             src={system.img}
-            alt={`${system.title}, Data Factory Tech Hub`}
+            alt={`${system.title}, Data Factory Tech`}
             whileHover={{ scale: 1.015 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           />

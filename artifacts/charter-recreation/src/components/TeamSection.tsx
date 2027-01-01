@@ -8,7 +8,7 @@ const people = [
     role: 'Founder & Lead Developer',
     photo: '/calyx-chisiza.jpg',
     photoPosition: 'center 8%',
-    copy: 'Calyx founded Data Factory Tech Hub and leads development. He builds the software, systems and products the company delivers to clients.',
+    copy: 'Calyx founded Data Factory Tech and leads development. He builds the software, systems and products the company delivers to clients.',
   },
   {
     name: 'Taonga Alfrad Phiri',
@@ -68,7 +68,7 @@ export function TeamSection({ compact = false }: { compact?: boolean }) {
           <span className="eyebrow">The team</span>
           <h2 className="display" id="team-title">The people<br />who stay.</h2>
           <p>
-            Product, engineering, administration, security and support work as one hub, so you are never handed
+            Product, engineering, administration, security and support work as one team, so you are never handed
             between vendors. We design, build and stay with the systems that keep your business moving.
           </p>
           <Link className="text-link" href="/contact">

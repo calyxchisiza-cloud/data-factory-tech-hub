@@ -40,7 +40,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title={<>A technology hub<br />for African business.</>}
-        lead="Data Factory Tech Hub builds software, systems, security and sound. One partner for wherever your business goes."
+        lead="Data Factory Tech builds software, systems, security and sound. One partner for wherever your business goes."
         cta={{ href: '/contact', label: 'Work with us' }}
       />
 
@@ -50,17 +50,21 @@ export default function AboutPage() {
           <h2 className="display">Software is only<br />the start.</h2>
           <p>
             We started as builders who were tired of fragmented tools, fragile integrations and projects that ended at launch.
-            Data Factory Tech Hub exists to be the one place African businesses can trust for the technology that keeps them moving.
+            Data Factory Tech exists to be the one place African businesses can trust for the technology that keeps them moving.
           </p>
           <p>
             Today we are building systems for shops, schools, clinics and artists. Each one is on our Projects page,
             so you can open it and try it before you talk to us.
           </p>
+          <p>
+            Data Factory Tech is a registered business in Malawi, based in Lilongwe. Our registration number is BRN-BQSJMBNJ.
+            Ask us for the certificate and we will send it to you.
+          </p>
         </Reveal>
         <Reveal variants={scaleIn} className="about-intro-media">
           <motion.img
             src="/dfth-tech-team.jpg"
-            alt="Data Factory Tech Hub team at work"
+            alt="Data Factory Tech team at work"
             whileHover={{ scale: 1.015 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           />
