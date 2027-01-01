@@ -136,6 +136,23 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'figurewell',
+    name: 'Figurewell',
+    tag: 'AI INVOICES',
+    status: 'Live',
+    copy: 'Reads supplier invoices from a photo or PDF, checks the sums, and asks a person when it is not sure.',
+    features: ['Catches wrong totals and repeat invoices', 'Shows where each figure stands on the page', 'Saves everything to Excel'],
+    img: '/projects/figurewell.webp',
+    url: 'https://figurewell.vercel.app',
+    overview:
+      'Figurewell turns a photographed invoice into figures you can use. A small neural network reads the words, then ordinary arithmetic checks every line, the VAT and the total. In a test on 60 computer-made invoices it had never seen, it read every total correctly and caught all 7 with a wrong sum. Results on real paper will be lower. It is a free demo with no account.',
+    highlights: [
+      { title: 'Proves the sums', copy: 'Each line, the amount before tax, VAT and the total must agree. If they do not, it says which one is wrong.' },
+      { title: 'Asks instead of guessing', copy: 'What it cannot prove goes to a person, next to the part of the page in question.' },
+      { title: 'Keeps pages private', copy: 'Reading happens on our own server. Pages are deleted a week after the last visit.' },
+    ],
+  },
+  {
     slug: 'find-mabuku',
     name: 'Find Mabuku',
     tag: 'EDUCATION',

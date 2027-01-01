@@ -30,6 +30,7 @@ import {
   Webhook,
   X,
   type LucideIcon,
+  ScanText,
 } from 'lucide-react';
 import { projectPath, projects, type Project } from '@/data/projects';
 import {
@@ -99,7 +100,7 @@ const serviceNavItems: NavLinkItem[] = [
   { title: 'Managed operations', desc: 'Run, monitor and improve after launch.', href: '/services', icon: LockKeyhole },
 ];
 
-const projectIcons: Record<string, LucideIcon> = { shopfactorium: Store, formtally: GraduationCap, duewright: ReceiptText, latchbook: KeyRound, shelfscript: Pill, gablehand: House, wardtally: HeartPulse, 'find-mabuku': BookOpen, sauti: Music };
+const projectIcons: Record<string, LucideIcon> = { shopfactorium: Store, formtally: GraduationCap, duewright: ReceiptText, latchbook: KeyRound, shelfscript: Pill, gablehand: House, wardtally: HeartPulse, figurewell: ScanText, 'find-mabuku': BookOpen, sauti: Music };
 const projectNavItems: NavLinkItem[] = projects.map((project) => ({
   title: project.name,
   desc: project.copy,
